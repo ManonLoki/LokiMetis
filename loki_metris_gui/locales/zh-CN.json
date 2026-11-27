@@ -721,6 +721,7 @@
   "skins": {
     "host": {
       "tabs": "换皮宿主",
+      "process": "%{host} 进程 %{pid}",
       "empty_title": "没有已启用的换皮宿主",
       "empty_description": "请到设置中的统一 Agent 面板启用 Codex 或 WorkBuddy。"
     },

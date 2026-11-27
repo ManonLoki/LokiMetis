@@ -235,11 +235,11 @@ pub(super) fn page(session: Session) -> View {
                         let target = status.get()?;
                         let mut badges = view().app_class("flex-row flex-wrap gap-2");
                         for item in &target.instances {
-                            let name = item.account_label.as_deref().unwrap_or(&item.label);
-                            let label = item.active_skin_name.as_ref().map_or_else(
-                                || name.to_string(),
-                                |active| format!("{name} · {active}"),
-                            );
+                            let name = instance_caption(locale, target.host, item);
+                            let label = match &item.active_skin_name {
+                                Some(active) => format!("{name} · {active}"),
+                                None => name,
+                            };
                             badges = badges.child(ui::badge(label));
                         }
                         Some(badges)
@@ -275,6 +275,20 @@ fn host_name(host: SkinHostKind) -> &'static str {
         SkinHostKind::Codex => "Codex",
         SkinHostKind::WorkBuddy => "WorkBuddy",
     }
+}
+
+/// 保留真实账户和配置档名称，按当前语言显示进程编号。
+fn instance_caption(locale: Locale, host: SkinHostKind, item: &SkinHostInstance) -> String {
+    if let Some(account) = &item.account_label {
+        return account.clone();
+    }
+    if host == SkinHostKind::Codex && item.profile.is_some() {
+        return item.label.clone();
+    }
+    locale
+        .text("skins.host.process")
+        .replace("%{host}", host_name(host))
+        .replace("%{pid}", &item.pid.to_string())
 }
 
 /// 保留来源与稳定 ID，避免同 ID 的内置包与用户包混淆。

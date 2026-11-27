@@ -721,6 +721,7 @@
   "skins": {
     "host": {
       "tabs": "Skin hosts",
+      "process": "%{host} process %{pid}",
       "empty_title": "No skin host is enabled",
       "empty_description": "Enable Codex or WorkBuddy in the unified Agent panel in Settings."
     },

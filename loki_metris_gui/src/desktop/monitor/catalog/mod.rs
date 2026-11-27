@@ -187,12 +187,6 @@ pub(super) fn gallery(session: Session, catalog: Catalog) -> View {
         })
     });
     let preview = signal(None::<MonitorImageMetadata>);
-    let mut types = vec![SelectItem::new("", locale.text("dashboard.all"))];
-    types.extend(
-        ImageFormat::ALL
-            .into_iter()
-            .map(|format| SelectItem::new(format.extension(), format.label())),
-    );
     let uploads = catalog.clone();
     let refresh = catalog.clone();
     let row_actions = catalog.clone();
@@ -203,12 +197,7 @@ pub(super) fn gallery(session: Session, catalog: Catalog) -> View {
         .child(
             nsh_core::element::view()
                 .app_class("flex-row flex-wrap items-center gap-2")
-                .child(ui::select(
-                    locale.text("monitor.images.filterAria"),
-                    types,
-                    move || format.get().map(|format| format.extension().into()),
-                    move |value| format.set(value.and_then(ImageFormat::from_extension)),
-                ))
+                .child(format_filter(locale, format))
                 .child(
                     ui::action(
                         locale.label("monitor.images.upload"),
@@ -393,6 +382,24 @@ pub(super) fn gallery(session: Session, catalog: Catalog) -> View {
         }))
 }
 
+/// 切换语言重建筛选标签，选中的图片格式继续由图库持有。
+fn format_filter(locale: Locale, selected: Signal<Option<ImageFormat>>) -> impl IntoElement {
+    dynamic(move || {
+        let mut types = vec![SelectItem::new("", locale.text("dashboard.all"))];
+        types.extend(
+            ImageFormat::ALL
+                .into_iter()
+                .map(|format| SelectItem::new(format.extension(), format.label())),
+        );
+        ui::select(
+            locale.text("monitor.images.filterAria"),
+            types,
+            move || selected.get().map(|format| format.extension().into()),
+            move |value| selected.set(value.and_then(ImageFormat::from_extension)),
+        )
+    })
+}
+
 /// 按稳定图像 ID 共享快照中的字节，不再次访问文件。
 fn media(
     snapshot: Signal<Option<Arc<MonitorGallerySnapshot>>>,
@@ -400,3 +407,6 @@ fn media(
 ) -> Option<Arc<[u8]>> {
     snapshot.with(|snapshot| snapshot.as_ref()?.bytes.get(&item.id).cloned())
 }
+
+#[cfg(test)]
+mod tests;
