@@ -1,1 +1,0 @@
-    fn capslock(&self) -> crate::Capslock {

@@ -68,9 +68,9 @@ export function stageLinuxTree({root, work, config, facts, info, binary, resourc
     fs.writeFileSync(path.join(catalog,`${config.identifier}.yml`),linuxAppstreamCatalog(config,facts),{flag:'wx'});
     const control = path.join(image, 'DEBIAN'); fs.mkdirSync(control);
     const glibc = glibcRequirement(run, binary);
-    const dependencies = [`libc6 (>= ${glibc})`, 'libgcc-s1', 'libstdc++6', 'libfontconfig1', 'libfreetype6',
-      'libxkbcommon0', 'libxkbcommon-x11-0', 'libwayland-client0', 'libxcb1', 'libx11-6', 'libx11-xcb1', 'libvulkan1'];
-    fs.writeFileSync(path.join(control,'control'), `Package: ${facts.project.replaceAll('_','-')}\nVersion: ${facts.version}\nArchitecture: ${info.debArch}\nMaintainer: ${config.publisher}\nSection: utils\nPriority: optional\nDepends: ${dependencies.join(', ')}\nDescription: ${config.productNameEn} native GPUI desktop application\n`, {flag:'wx'});
+    const platformDependencies = facts.framework === 'nsh' ? ['libgtk-4-1 (>= 4.14)'] : ['libfontconfig1', 'libfreetype6', 'libxkbcommon0', 'libxkbcommon-x11-0', 'libwayland-client0', 'libxcb1', 'libx11-6', 'libx11-xcb1', 'libvulkan1'];
+    const dependencies = [`libc6 (>= ${glibc})`, 'libgcc-s1', 'libstdc++6', ...platformDependencies];
+    fs.writeFileSync(path.join(control,'control'), `Package: ${facts.project.replaceAll('_','-')}\nVersion: ${facts.version}\nArchitecture: ${info.debArch}\nMaintainer: ${config.publisher}\nSection: utils\nPriority: optional\nDepends: ${dependencies.join(', ')}\nDescription: ${config.linux?.summary ?? `${config.productNameEn} native desktop application`}\n`, {flag:'wx'});
   } else {
     fs.writeFileSync(path.join(application,'launch'), `#!/bin/sh\napplication_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd) || exit 1\nexec "$application_dir/${config.binary}" "$@"\n`, {mode:0o755, flag:'wx'});
   }

@@ -1,4 +1,6 @@
-# 版本、Git 发布与 GPUI 候选
+# 版本、Git 发布与 NSH 候选
+
+NSH 版使用 `pnpm run nsh:package` 和 [原生打包配置](../packaging/nsh.json)。试包用 `--mode local`，正式候选仍要求相应发布源码、审核证据和当次选择。各版本的运行证据单独保存。 [GUI 工程索引](GUI_ENGINEERING.md)
 
 当前版本唯一取根 Cargo.toml；每次受管 Git 发布由 schema v3 上下文、生命周期清单及对应默认主分支/tag 共同绑定，实际发布锚点从这些事实复读，不在本规则文档固定旧版本。当前产品目标见批准规格及持续计划，开发预览不能作为最终产品交付。目标平台取根Cargo metadata，Linux双架构工程合同见[Linux GPUI工具链](LINUX_GPUI_TOOLCHAIN.md)；各平台候选构建及真实运行验收单独取证。当前依赖和打包工具版本索引见[技术选型清单](TECHNOLOGY.md)，具体参数取根清单和打包Skill。
 

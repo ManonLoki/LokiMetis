@@ -1,3 +1,0 @@
-            content_mask: ContentMask { bounds },
-            image_buffer: image_buffer.clone(),
-        });

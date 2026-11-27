@@ -1,3 +1,0 @@
-        command_encoder.setRenderPipelineState(&self.paths_rasterization_pipeline_state);
-        #[cfg(feature = "parent-rounded-clip")]
-        bind_parent_clips(&command_encoder, parent_clip_nodes);

@@ -89,7 +89,7 @@ jobs:
           key: release-${{ runner.os }}-${{ runner.arch }}-rust-stable-packager0.11.8-${{ hashFiles('Cargo.toml') }}
       - name: Linux system dependencies
         if: runner.os == 'Linux'
-        run: bash .agents/skills/desktop-check-development-environment/scripts/linux-gpui-dependencies.sh --install --target '${{ matrix.target }}'
+        run: bash .agents/skills/desktop-check-development-environment/scripts/linux-gpui-dependencies.sh --framework nsh --install --target '${{ matrix.target }}'
       - name: Windows native build tools
         if: runner.os == 'Windows'
         shell: pwsh
@@ -121,7 +121,7 @@ jobs:
           node --version
           node -p process.execPath
           pnpm --version
-          pnpm run gpui:package setup --root .
+          pnpm run nsh:package setup --root .
       - name: Install Windows global packager
         if: runner.os == 'Windows'
         shell: pwsh
@@ -131,7 +131,7 @@ jobs:
           pnpm --version
           Get-Command cl.exe,link.exe,rc.exe,fxc.exe | Select-Object Name,Source
           if (!(Test-Path -LiteralPath $env:CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER -PathType Leaf)) { throw 'Explicit MSVC linker is missing' }
-          pnpm run gpui:package setup --root .
+          pnpm run nsh:package setup --root .
       - name: Import macOS signing credentials
         if: runner.os == 'macOS'
         env:

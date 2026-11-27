@@ -1,2 +1,0 @@
-        let content_mask = self.content_mask();
-        let id = self.next_hitbox_id;

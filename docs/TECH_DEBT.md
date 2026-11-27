@@ -1,5 +1,10 @@
 # 已知边界与技术债
 
+- NSH 0.7.2 的 GTK 后端将窗口位置、层级和任务栏呈现交给桌面环境。Linux 浮窗的全局坐标恢复和置顶尚无对应 NSH 行为。Windows 与 macOS 的混合 DPI、原生通知横幅、自启及真实 Agent 集成仍需分别在对应环境验收。
+- NSH 通知回执记录系统 API 是否接受提交。旧驱动的 Windows 晚到失败和系统历史自动核对目前没有等价 NSH 事件。回执不明时停止自动重发，设置页保留明确确认的手动重试。
+
+## 迁移前的验证记录
+
 - 产品边界以最新 `docs/product_spec/` 为准；完整候选仍需按当次构建与渠道要求独立验收。
 - 桌宠首图测试revision混合计数：2026-10-23 [Linux AMD64首次执行](https://github.com/ManonLoki/LokiMetis/actions/runs/39911519002/job/120275382463)中，`first_image_retry_waits_for_changed_service_catalog`在首图和页面断言通过后观察到pet_settings_revision=2、预期1；同源码完整重跑通过。该全局revision同时统计首图偏好与首次窗口位置写，`settle_catalog`没有排空position_task，推进GPUI假时钟时可能让两笔独立写入先后完成；2026-10-27在Windows再次复现相同计数，并已显式排空位置防抖及回执，严格核对首图和位置各保存一次、实际落盘及重复刷新无额外提交，7项首图回归通过。Linux全量回归仍待复验，技术债保留该跨平台验证项；首次失败记录不改写。
 - Windows异步界面测试等待预算已解除：2026-10-22 [Actions首次执行](https://github.com/ManonLoki/LokiMetis/actions/runs/39765773399/job/119780731065)中，`hook_directory_controls_preserve_tool_drafts_and_disable_unsaved_write`回执等待超时。2026-10-28 已把[`settle`](../loki_metris_gui/src/app/monitor/hooks/tests.rs)由固定500轮改为30秒真实时间deadline，真实落盘和跨标签归属断言不变；同日 Windows 本机全工作区回归通过，GUI 508项包含此测试。首次失败记录保留，不把回归通过扩展为真实Agent或WSL验收。

@@ -105,7 +105,8 @@ function fakeRun(f, overrides = {}) {
       fs.writeFileSync(path.join(mount, '.DS_Store'), 'fixture layout');
       fs.mkdirSync(path.join(mount, '.background'));
       fs.copyFileSync(path.join(f.root, f.config.macos.background), path.join(mount, '.background', path.basename(f.config.macos.background)));
-      fs.symlinkSync('/Applications', path.join(mount, 'Applications'));
+      const target = process.platform === 'win32' ? path.resolve('/Applications') : '/Applications';
+      fs.symlinkSync(target, path.join(mount, 'Applications'), process.platform === 'win32' ? 'junction' : 'dir');
       return response;
     }
     throw new Error(`unexpected test command ${program} ${args.join(' ')}`);
@@ -350,7 +351,7 @@ test('local_dmg_signs_before_sealing_and_verifies_the_mounted_bundle', t => {
   const mount = fake.calls.findIndex(call => call.program === 'hdiutil' && call.args[0] === 'attach');
   assert.ok(sign >= 0 && sign < mount);
   assert.equal(fake.calls.filter(call => call.program === '/usr/bin/codesign' && call.args[0] === '--force').length, 1);
-  assert.ok(fake.calls.some(call => call.program === '/usr/bin/codesign' && call.args[0] === '--verify' && call.args.at(-1).includes('/mount/')));
+  assert.ok(fake.calls.some(call => call.program === '/usr/bin/codesign' && call.args[0] === '--verify' && call.args.at(-1).includes(`${path.sep}mount${path.sep}`)));
 });
 
 /** 缺少 plist/资源封印或身份不符都不能通过；签名前篡改也不得被重新签名掩盖。 */

@@ -1,3 +1,0 @@
-        Ok(Window {
-            handle,
-            frame_animation_time: cx.background_executor().now(),

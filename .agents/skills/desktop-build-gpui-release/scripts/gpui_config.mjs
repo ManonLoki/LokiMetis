@@ -79,10 +79,12 @@ export function validateConfig(value) {
   return value;
 }
 
-/** Cargo 自己解析 TOML；只接受根工作区内选定的 GPUI 包和二进制。 */
+/** Cargo 自己解析 TOML；只接受根工作区内选定的原生桌面包和二进制。 */
 export function projectFacts(root, metadata, config) {
   const policy = metadata.metadata?.['agent-first-harness'];
-  if (!policy || !Array.isArray(policy.interfaces) || !policy.interfaces.includes('gui') || policy['gui-framework'] !== 'gpui') throw new Error('requires a selected GPUI GUI workspace');
+  const framework = policy?.['gui-framework'];
+  if (!Array.isArray(policy?.interfaces) || !policy.interfaces.includes('gui') || !['gpui','nsh'].includes(framework)) throw new Error('requires a selected native desktop GUI workspace');
+  if (framework === 'nsh' && Number(config.macos.minimumSystemVersion.split('.')[0]) < 14) throw new Error('NSH macOS minimum must be >= 14.0');
   if (path.resolve(metadata.workspace_root) !== root) throw new Error('Cargo workspace must equal project root');
   if (!Array.isArray(policy['target-platforms']) || !policy['target-platforms'].length || policy['target-platforms'].some(value => !['macos','windows','linux'].includes(value))) throw new Error('invalid target-platforms');
   if (!['ignored','tracked'].includes(policy['dependency-lock-policy'] ?? 'ignored')) throw new Error('invalid dependency-lock-policy');
@@ -101,12 +103,13 @@ export function projectFacts(root, metadata, config) {
   const manifests = policy['rust-test-manifests'] ?? ['Cargo.toml'];
   if (!Array.isArray(manifests) || !manifests.length) throw new Error('rust-test-manifests must not be empty');
   for (const manifest of manifests) safePath(root, manifest, { type: 'file' });
-  return { project: policy['project-id'] ?? config.package, version: pkg.version, guiRoot, manifests, lockPolicy: policy['dependency-lock-policy'] ?? 'ignored', platforms: policy['target-platforms'] };
+  return { project: policy['project-id'] ?? config.package, version: pkg.version, framework, guiRoot, manifests, lockPolicy: policy['dependency-lock-policy'] ?? 'ignored', platforms: policy['target-platforms'] };
 }
 
 /** 配置读取不做修正，缺失资产在选定平台构建时阻断。 */
-export function readConfig(root) {
-  const file = safePath(root, 'packaging/gpui.json', { type: 'file' });
+export function readConfig(root, framework = 'gpui') {
+  if (!['gpui','nsh'].includes(framework)) throw new Error('unsupported native desktop framework');
+  const file = safePath(root, `packaging/${framework}.json`, { type: 'file' });
   if (fs.statSync(file).size > 64 * 1024) throw new Error('GPUI packaging config exceeds 64 KiB');
   const source = new TextDecoder('utf-8',{ fatal: true }).decode(fs.readFileSync(file));
   const value = JSON.parse(source);

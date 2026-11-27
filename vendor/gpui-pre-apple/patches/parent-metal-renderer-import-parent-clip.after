@@ -1,3 +1,0 @@
-use block2::RcBlock;
-#[cfg(feature = "parent-rounded-clip")]
-use gpui::{ParentClipId, ParentClipNode};

@@ -45,8 +45,9 @@ test('path_resolution_rejects_project_tools_and_ignores_relative_entries', t => 
   fs.writeFileSync(local, 'fixture', { mode: 0o755 });
   assert.equal(findGlobalTool(f.root, 'cargo-packager', 'darwin', { PATH: ':relative' }), null);
   assert.throws(() => findGlobalTool(f.root, 'cargo-packager', 'darwin', { PATH: f.root }), /inside project/);
-  fs.symlinkSync(local, f.tool);
-  assert.throws(() => findGlobalTool(f.root, 'cargo-packager', 'darwin', f.env), /inside project/);
+  const linked = path.join(f.global, 'linked-project');
+  fs.symlinkSync(f.root, linked, 'junction');
+  assert.throws(() => findGlobalTool(f.root, 'cargo-packager', 'darwin', { PATH: linked }), /inside project/);
 });
 
 /** Windows 的标准 Path 大小写、分隔符与 exe 后缀被实际解析。 */

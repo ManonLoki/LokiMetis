@@ -1,3 +1,0 @@
-                    let tag = actions.len() as NSInteger;
-                    item.setTag(tag);
-                    actions.push(action.boxed_clone());

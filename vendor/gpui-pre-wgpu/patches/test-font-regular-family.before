@@ -1,3 +1,0 @@
-include_bytes!(
-            "../../../assets/fonts/lilex/Lilex-Regular.ttf"
-        )

@@ -3,15 +3,22 @@
 set -eu
 mode=check
 target=
+framework=gpui
 while [ "$#" -gt 0 ]; do
     case "$1" in
         --check-only) mode=check ;;
         --install) mode=install ;;
         --target) shift; target=${1:?--target需要Rust目标三元组} ;;
+        --framework) shift; framework=${1:?--framework需要nsh或gpui} ;;
         *) printf '未知参数：%s\n' "$1" >&2; exit 2 ;;
     esac
     shift
 done
+case "$framework" in
+    nsh) libraries='gtk4' ;;
+    gpui) libraries='fontconfig freetype2 xkbcommon xkbcommon-x11 wayland-client x11 x11-xcb xcb' ;;
+    *) printf '不支持的桌面框架：%s\n' "$framework" >&2; exit 2 ;;
+esac
 case "$target" in
     aarch64-unknown-linux-gnu) arch=arm64; tuple=aarch64-linux-gnu; compiler_package=aarch64-linux-gnu ;;
     x86_64-unknown-linux-gnu) arch=amd64; tuple=x86_64-linux-gnu; compiler_package=x86-64-linux-gnu ;;
@@ -33,11 +40,15 @@ if [ "$mode" = install ]; then
         as_root /usr/bin/dpkg --add-architecture "$arch"
     fi
     as_root apt-get update
-    as_root apt-get install -y build-essential pkg-config curl binutils tar dpkg-dev dbus-daemon \
-        "gcc-$compiler_package" "g++-$compiler_package" \
-        "libfontconfig1-dev:$arch" "libfreetype-dev:$arch" \
-        "libxkbcommon-dev:$arch" "libxkbcommon-x11-dev:$arch" \
-        "libwayland-dev:$arch" "libx11-dev:$arch" "libx11-xcb-dev:$arch" "libxcb1-dev:$arch"
+    set -- build-essential pkg-config curl binutils tar dpkg-dev dbus-daemon "gcc-$compiler_package" "g++-$compiler_package"
+    if [ "$framework" = nsh ]; then
+        set -- "$@" "libgtk-4-dev:$arch"
+        if [ "$native_arch" != "$arch" ]; then set -- "$@" "libgtk-4-dev:$native_arch"; fi
+    else
+        set -- "$@" "libfontconfig1-dev:$arch" "libfreetype-dev:$arch" "libxkbcommon-dev:$arch" "libxkbcommon-x11-dev:$arch" \
+            "libwayland-dev:$arch" "libx11-dev:$arch" "libx11-xcb-dev:$arch" "libxcb1-dev:$arch"
+    fi
+    as_root apt-get install -y "$@"
     # 整个入口被sudo/pkexec提权时不能把root的Rust状态冒充原用户，也不猜测其HOME或身份。
     if [ "$effective_uid" -ne 0 ]; then rustup target add "$target"; fi
 fi
@@ -63,9 +74,12 @@ else
         printf 'linux.rust.target=missing\n'; missing=1
     else printf 'linux.rust.target=%s\n' "$target"; fi
 fi
-for library in fontconfig freetype2 xkbcommon xkbcommon-x11 wayland-client x11 x11-xcb xcb; do
+for library in $libraries; do
     if version=$(PKG_CONFIG_SYSROOT_DIR=/ PKG_CONFIG_LIBDIR="/usr/lib/$tuple/pkgconfig:/usr/share/pkgconfig" PKG_CONFIG_PATH= pkg-config --modversion "$library" 2>/dev/null); then
         printf 'linux.library.%s=%s\n' "$library" "$version"
+        if [ "$library" = gtk4 ] && ! dpkg --compare-versions "$version" ge 4.14; then
+            printf 'linux.library.gtk4=requires-4.14-or-later\n'; missing=1
+        fi
     else printf 'linux.library.%s=missing\n' "$library"; missing=1; fi
 done
 printf 'linux.target=%s\n' "$target"

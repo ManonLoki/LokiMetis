@@ -108,7 +108,9 @@ export function verifyDmg({ run, artifact, mount, root, config, facts, resources
     const background = safePath(mount, `.background/${path.basename(config.macos.background)}`, { type: 'file' });
     if (sha256(background) !== sha256(safePath(root, config.macos.background, { type: 'file' }))) throw new Error('DMG background differs');
     const applications = path.join(mount, 'Applications');
-    if (!fs.lstatSync(applications).isSymbolicLink() || fs.readlinkSync(applications) !== '/Applications') throw new Error('DMG Applications drag target is invalid');
+    // Windows only exercises the synthetic mounted tree. Its directory junction stores an absolute drive path.
+    const applicationsTarget = process.platform === 'win32' ? path.resolve('/Applications') : '/Applications';
+    if (!fs.lstatSync(applications).isSymbolicLink() || fs.readlinkSync(applications) !== applicationsTarget) throw new Error('DMG Applications drag target is invalid');
     verifyResources(path.join(app, 'Contents', 'Resources'), root, resources);
     if (sha256(safePath(app,`Contents/MacOS/${config.binary}`,{ type: 'file' })) !== binarySha256) throw new Error('DMG binary differs from this build');
     return 'final-volume-byte-identical';

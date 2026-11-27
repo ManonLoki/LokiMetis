@@ -1,18 +1,18 @@
 # 当前桌面架构
 
-[打开 Archify 交互图](../.archify/architecture-desktop-20261022-144530/desktop.html) · [查看图稿](../.archify/architecture-desktop-20261022-144530/candidate.json)
+[打开迁移前的 Archify 交互图](../.archify/architecture-desktop-20261022-144530/desktop.html) · [查看图稿](../.archify/architecture-desktop-20261022-144530/candidate.json)
 
-![当前桌面架构预览](../.archify/architecture-desktop-20261022-144530/visual-check/desktop.visual-check.2048x1320.light.png)
+![GPUI 时代的桌面架构预览](../.archify/architecture-desktop-20261022-144530/visual-check/desktop.visual-check.2048x1320.light.png)
 
 HTML 为独立页面，可下载后在浏览器打开。图展示主要运行关系，节点附有固定提交的源码位置；箭头标注操作方向与协议，不表示全部模块 import 依赖。
 
 源码基线：`950d9eb0cf39b9f57f08a98cdd45c81dd8effac1`；梳理日期：2026-10-22。
 
-桌面进程拥有 GPUI 主线程、应用级 Tokio 运行时及受限后台 owner；隐藏主窗口不销毁这些服务。core 不依赖 GUI，但其 SQLite 持久层确实执行 I/O，不能把整个 crate 描述为纯函数。
+桌面进程拥有 NSH 原生窗口、应用级 Tokio 运行时及后台任务 owner。隐藏主窗口时索引、Hook 和设备服务继续运行。core 的 SQLite 持久层通过自身接口进行文件和数据库操作。
 
 ## 主要链路
 
-**用量主链**：GPUI 经 UsageService 邮箱发起查询或扫描；后台适配器发现并读取会话文件，core 持久层负责 SQLite 连接、事务和查询，再由纯业务函数生成六种时间窗口的页面模型。
+NSH 看板经 UsageService 邮箱发起查询或扫描。后台适配器发现并读取会话文件，core 持久层负责 SQLite 连接、事务和查询，再由纯业务函数生成六种时间窗口的页面模型。
 
 **独立来源**：WorkBuddy 直接读取固定项目 JSONL / Trace，不进入三类会话索引。Cursor 账户用量单独查询官方接口并保存在内存，不并入本机 Token 总量。
 
@@ -26,8 +26,8 @@ HTML 为独立页面，可下载后在浏览器打开。图展示主要运行关
 
 | 子系统 | 直接证据 |
 | --- | --- |
-| GPUI 界面与原生宿主 | [服务装配与窗口](../loki_metris_gui/src/main.rs#L79) · [桌宠读取投影](../loki_metris_gui/src/pet/mod.rs#L200) · [原生通知消费](../loki_metris_gui/src/native/notifications/activity.rs#L10) |
-| UsageService | [后台 owner 与任务](../loki_metris_service/src/usage_service/mod.rs#L151) · [串行 writer 扫描](../loki_metris_service/src/usage_service/scan.rs#L27) · [请求与异步回执](../loki_metris_gui/src/app/dashboard/mod.rs#L188) |
+| NSH 界面与原生宿主 | [服务装配](../loki_metris_gui/src/runtime.rs) · [桌宠](../loki_metris_gui/src/desktop/pet/mod.rs) · [通知](../loki_metris_gui/src/desktop/notifications.rs) |
+| UsageService | [后台 owner 与任务](../loki_metris_service/src/usage_service/mod.rs) · [串行 writer 扫描](../loki_metris_service/src/usage_service/scan.rs) · [看板查询](../loki_metris_gui/src/desktop/dashboard/mod.rs) |
 | 本机来源适配器 | [索引与来源发现](../loki_metris_host/src/scan_orchestration/run.rs#L67) · [解析与批次写入](../loki_metris_host/src/local_index/rollout_ingest.rs#L201) · [独立读取与核算](../loki_metris_host/src/workbuddy/mod.rs#L125) |
 | AI 工具本机记录 | [实际打开会话文件](../loki_metris_host/src/local_index/file_source.rs#L139) · [项目 JSONL 文件](../loki_metris_host/src/workbuddy/jsonl/mod.rs#L129) |
 | core SQLite 持久层 | [数据库连接及迁移](../loki_metris_core/src/local_index/mod.rs#L59) · [批次事务提交](../loki_metris_core/src/local_index/call_store/mod.rs#L61) · [查询与标准化](../loki_metris_core/src/local_index/snapshot_usage_reads.rs#L157) |

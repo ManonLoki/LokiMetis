@@ -1,1 +1,0 @@
-    pub fn draw(&mut self, cx: &mut App) -> ArenaClearNeeded {

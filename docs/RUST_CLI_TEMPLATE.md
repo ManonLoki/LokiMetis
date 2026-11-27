@@ -1,4 +1,12 @@
-# Rust core 与 GPUI 工程基线
+# Rust core 与 NSH 工程基线
+
+## 当前 NSH 运行与开发
+
+`pnpm dev` 使用应用实际 Rust 进程入口。该入口先分流 `--loki-metris-hook-relay`，再装配单实例、偏好、UsageService、原生系统通知、主窗和桌宠。NSH 的编辑器检查与无头测试从 `nsh.json` 读取 Rust 组件根。原生包使用完整入口，保留 Hook 子进程与退出收尾。
+
+`LOKI_METRIS_DATA_DIR` 指向不同的绝对目录时，应用在该目录保存测试偏好、日志、实例锁、Hook 中继和数据账本。隔离实例使用单独的 NSH 应用 ID，系统自启和正式 Hook 配置由正常实例管理。用户可用 `pnpm run nsh:preview` 在 macOS 准备 App bundle，或用 `pnpm run nsh:package` 构建试包。命令与平台要求见 [GUI 工程索引](GUI_ENGINEERING.md)。
+
+## 迁移前的 GPUI 工程记录
 
 GUI 版本/兼容、性能和打包方案按 [GUI 工程索引](GUI_ENGINEERING.md) 分派；只在当前任务需要时读取对应 Skill。
 

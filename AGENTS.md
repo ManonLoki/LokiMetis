@@ -2,13 +2,13 @@
 
 ## 项目使命
 
-诡秘神谕 / LokiMetris 是独立终端下游项目，负责人 ManonLoki。产品为历史 LokiMetis 的 GPUI 原生体验复刻，当前边界见最新 `docs/product_spec/`；实施进度见当前 `docs/work_plan/`。本仓库不得继续派生项目。
+诡秘神谕 / LokiMetris 是独立终端下游项目，负责人 ManonLoki。产品使用 NSH 提供历史 LokiMetis 的原生桌面体验。当前边界见 `docs/product_spec/`，实施记录见 `docs/work_plan/`。本仓库不得继续派生项目。
 
 ## 启动门禁
 
 1. 先读用户级规则、本文件及 `docs/AGENT_POLICY.md` 的 YAML frontmatter、字段语义；Task/工作树按 `$desktop-task-workflow` 渐进读取，其他任务只读命中章节。
 2. 写入前确认 Git 顶层、分支和状态，保护已有修改；冲突无法安全归属时停止。
-3. 根 `Cargo.toml` 是版本、接口、目标平台与框架事实源；当前 GUI / GPUI / Windows、macOS、Linux，不加载 Tauri、React、Mantine 专属规则。技术选型与依赖声明见 `docs/TECHNOLOGY.md`，Linux方案、双架构工具链及已有验证范围按 [Linux工程知识库](docs/LINUX_GPUI_TOOLCHAIN.md) 渐进读取；历史候选通过不扩张为当前版本或其它环境通过。
+3. 根 `Cargo.toml` 是版本、接口、目标平台与框架事实源。当前为 NSH 原生 GUI，目标平台为 Windows、macOS 和 Linux。技术选型见 `docs/TECHNOLOGY.md`，Linux GTK、双架构工具链和历史证据入口见 [GUI 工程索引](docs/GUI_ENGINEERING.md)。
 4. 按任务渐进读取，仅完整读取命中 Skill 及其精确引用，不预读全部记忆或同类 Skills。
 
 GUI 依赖、兼容、性能与平台打包方案按 [GUI 工程索引](docs/GUI_ENGINEERING.md) 选择职责，不自动升级、基准或构建。
@@ -23,13 +23,13 @@ GUI 依赖、兼容、性能与平台打包方案按 [GUI 工程索引](docs/GUI
 | 依赖调整、core 边界专项审查、更新日志预览 | 清单、工程基线与精确命中规则 | `$desktop-manage-dependencies`、`$desktop-review-core-boundaries`、`$desktop-inspect-release-notes` |
 | 文件读写、外部程序或已批准 GPUI 自启变更 | 批准范围、现有实现与 profile | `$desktop-add-file-operations`、`$desktop-add-external-process`、`$desktop-add-gpui-autostart` |
 | 新功能、独立修复、明确推送或发布 | Policy 的 Git 生命周期；发布再读 `docs/RELEASE.md` | `$desktop-manage-git-lifecycle`、发布用 `$desktop-prepare-release` |
-| Rust core / GUI | `docs/RUST_CLI_TEMPLATE.md`、`docs/GUI_APP_PROFILE.md`，设计索引后只读 GPUI 命中标准 | `$desktop-add-gpui-adapter`、`$desktop-extract-i18n-strings` |
+| Rust core / GUI | `docs/RUST_CLI_TEMPLATE.md`、`docs/GUI_APP_PROFILE.md`、`DESIGN.md` | `$nsh` 和 `$rust-best-practices` |
 | GUI 身份或已批准改名 | GUI profile、两份许可证、产品事实 | `$desktop-prepare-gui-app-identity`、`$desktop-rename-project-identity` |
 | 用户可见 Task、工作树或内部并行 | Policy 当前已确认选择；统一 Skill 的命中引用 | `$desktop-task-workflow`；旧入口只作兼容路由 |
 | 永久能力选择或实际提交 | Policy 字段语义；提交规范 | `$desktop-configure-agent-policy`、`$desktop-configure-git-commits`（按触发） |
 | 真实测试/构建因受管环境失败 | 原失败诊断与精确门禁 | `$desktop-check-development-environment`；不得例行预检或全局安装 |
 | 恢复、阻断、交接、显式持久计划 | 存在时最新 Product Status / Work Plan | `$desktop-handoff-project`；持久计划另用 `$desktop-plan-change`（仅真实触发） |
-| GPUI 试包或候选 | 根 Cargo、发布规则、Policy 构建段 | `$desktop-build-gpui-release` |
+| NSH 试包或候选 | 根 Cargo、发布规则、Policy 构建段 | `pnpm run nsh:package` 与 `docs/GUI_ENGINEERING.md` |
 | 最终候选 E2E、完整验收、取回 | 发布规则、存在时验证规则、当前忽略的 `release/` | `$desktop-test-final-artifact-e2e`、`$desktop-verify-delivery`、`$desktop-collect-release-artifacts` |
 | 长期决定、例外、回顾 | 存在时记忆索引/最新文件，只追溯明确引用 | `$desktop-record-adr`；回顾用 `$desktop-summarize-development-history` |
 | 发布后动作切换、工程升级 | 当前 Policy、工程事实与精确 Skill 引用 | `$desktop-switch-post-release-action`、`$desktop-upgrade-harness` |

@@ -1,5 +1,0 @@
-                    || request_frame_options.require_presentation
-                    || needs_present.get()
-                    || high_rate_input;
-
-                let should_throttle = !request_frame_options.require_presentation;

@@ -6,10 +6,10 @@
 
 | 内容 | 入口 | 核对来源 |
 | --- | --- | --- |
-| 功能、安装、真实截图与操作教程 | [README](../README.md) | GPUI 实际导航、界面文案及对应操作 |
+| 功能、安装与操作教程 | [README](../README.md) | NSH 运行要求、功能入口及迁移前截图 |
 | 运行链路、模块分工与交互图 | [桌面架构](ARCHITECTURE.md) | 四个 workspace 成员及 GUI 后台服务；图内源码链接保留其标注的提交基线 |
 | 依赖、features、平台条件与兼容包 | [技术清单](TECHNOLOGY.md) | 根和各成员 Cargo.toml、package.json、vendor 维护入口 |
-| 运行时、退出所有权与开发命令 | [Rust / GPUI 工程基线](RUST_CLI_TEMPLATE.md) | main、UsageService、原生 owner 与根 scripts |
+| 运行时、退出所有权与开发命令 | [Rust / NSH 工程基线](RUST_CLI_TEMPLATE.md) | main、UsageService、原生 owner 与根 scripts |
 | 界面约定与原生能力 | [GUI profile](GUI_APP_PROFILE.md)、[支持界面与出站入口](GUI_SUPPORT_SURFACES.md) | app、pet、monitor、native 及对应服务 |
 | Hooks 接入与状态解释 | [Hooks 协议](HOOKS_PROTOCOLS.md) | core 的协议/状态机与 GUI 配置写入、relay、监听器 |
 | 配对、加密会话、图文与小组件 | [配对协议](DEVICE_PAIRING_PROTOCOL.md)、[联动协议](DEVICE_LINK_PROTOCOL.md)、[技术选型](DEVICE_PAIRING_TECHNOLOGY.md) | pairing、core/devices、GUI 设备驱动与移动桥 |
@@ -24,7 +24,7 @@
 - [产品规格索引](product_spec/README.md)：最新日期文件保存当前批准的目标、边界与成功标准，不能把目标全部视为已经实现。
 - [当前开发计划](work_plan/README.md)：持续体验收敛的未完成范围；源码存在或局部回归通过不自动完成阶段。
 - [Agent 入口](../AGENTS.md)、[持久策略](AGENT_POLICY.md)、[工程规则](ENGINEERING_RULES.md)：维护路由、已确认选择及约束。
-- [GUI 工程索引](GUI_ENGINEERING.md)、[设计标准索引](design_standards/README.md)：按实际框架选择职责；本产品使用 GPUI。
+- 当前产品采用 NSH，以主题与工程入口为准。 [GUI 工程索引](GUI_ENGINEERING.md)、[界面设计](../DESIGN.md)
 - [兼容层总览](../vendor/docs/VENDOR_OVERVIEW.md)：区分原样 upstream、人工补丁、生成树与包内回归。
 
 ## 历史与证据

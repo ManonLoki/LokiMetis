@@ -265,7 +265,7 @@ export function parseReleaseGuiFramework(source) {
       if (framework !== undefined) throw new ActionError("Cargo gui-framework 元数据重复");
       try { framework = /^'[^'\r\n]*'$/u.test(value) ? value.slice(1, -1) : JSON.parse(value); }
       catch { throw new ActionError("Cargo gui-framework 元数据无效"); }
-      if (!["tauri", "gpui"].includes(framework)) throw new ActionError("Cargo gui-framework 元数据无效");
+      if (!["tauri", "gpui", "nsh"].includes(framework)) throw new ActionError("Cargo gui-framework 元数据无效");
     } else if (fullPath.length <= metadataPath.length && fullPath.every((part, index) => part === metadataPath[index])) {
       throw new ActionError("Cargo gui-framework 所属元数据必须使用独立表，不能使用内联值");
     }
@@ -408,8 +408,8 @@ function assertGpuiPackageReady(root) {
 
 /** 判断接口、框架与平台是否有适用的 CLI、Tauri 或 GPUI 本地打包 Skill。 */
 export function localPackageSupported(interfaces, platforms, guiFramework = "tauri") {
-  if (!["tauri", "gpui"].includes(guiFramework)) throw new ActionError("Cargo gui-framework 元数据无效");
-  const supported = guiFramework === "gpui" ? ["macos", "windows", "linux"] : ["macos", "windows"];
+  if (!["tauri", "gpui", "nsh"].includes(guiFramework)) throw new ActionError("Cargo gui-framework 元数据无效");
+  const supported = ["gpui", "nsh"].includes(guiFramework) ? ["macos", "windows", "linux"] : ["macos", "windows"];
   return interfaces.includes("cli") || (interfaces.includes("gui") && platforms.some((platform) => supported.includes(platform)));
 }
 

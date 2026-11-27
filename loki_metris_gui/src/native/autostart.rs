@@ -104,7 +104,7 @@ fn handle() -> Result<AutoLaunch, String> {
     let executable = encoded_path(executable)?;
     let mut builder = AutoLaunchBuilder::new();
     builder.set_app_name("com.loki-metris.app").set_app_path(&executable)
-        .set_macos_launch_mode(MacOSLaunchMode::LaunchAgent).set_args(&[super::startup::AUTOSTART_ARGUMENT]);
+        .set_macos_launch_mode(MacOSLaunchMode::LaunchAgent).set_args(&[crate::runtime::AUTOSTART_ARGUMENT]);
     #[cfg(target_os = "macos")]
     builder.set_bundle_identifiers(&["com.loki-metris.app"]);
     #[cfg(windows)]
@@ -176,7 +176,7 @@ fn windows_command(bytes: &[u8]) -> std::io::Result<String> {
 #[cfg(any(windows, test))]
 fn windows_command_matches(bytes: &[u8], executable: &str) -> std::io::Result<bool> {
     let command = windows_command(bytes)?;
-    let registered = command.trim_end_matches(' ').strip_suffix(super::startup::AUTOSTART_ARGUMENT)
+    let registered = command.trim_end_matches(' ').strip_suffix(crate::runtime::AUTOSTART_ARGUMENT)
         .and_then(|command| command.strip_suffix(' '));
     // Windows 路径大小写不敏感，但启动标记与实际参数识别一样必须精确匹配。
     Ok(registered.is_some_and(|registered| registered.eq_ignore_ascii_case(executable)))
@@ -184,7 +184,7 @@ fn windows_command_matches(bytes: &[u8], executable: &str) -> std::io::Result<bo
 /// 与 auto-launch 写入的 Run 值/XDG Exec 拼接一致，标记纳入路径长度和状态复读。
 #[cfg(any(windows, target_os = "linux", test))]
 fn launch_command(executable: &str) -> String {
-    format!("{executable} {}", super::startup::AUTOSTART_ARGUMENT)
+    format!("{executable} {}", crate::runtime::AUTOSTART_ARGUMENT)
 }
 /// 按完整 DWORD 识别已知开关；未知/损坏值返回失败，不猜测 OS 状态。
 #[cfg(any(windows, test))]
@@ -209,7 +209,7 @@ mod tests {
     /// 三平台构造登录项都声明后台标记，不注册或改写真实登录项。
     #[test]
     fn autostart_configuration_launches_in_background() {
-        assert_eq!(super::handle().unwrap().get_args(), &[super::super::startup::AUTOSTART_ARGUMENT]);
+        assert_eq!(super::handle().unwrap().get_args(), &[crate::runtime::AUTOSTART_ARGUMENT]);
     }
     /// 实际 HKCU 读取与后台线程只读初始化；不创建、修改或删除任何系统值。
     #[cfg(windows)]

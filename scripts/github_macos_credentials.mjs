@@ -35,7 +35,7 @@ if (process.argv[2] === 'import') {
   security(['import',certificate,'-k',keychain,'-P',process.env.MACOS_CERTIFICATE_PASSWORD,'-T','/usr/bin/codesign','-T','/usr/bin/security']);
   security(['set-key-partition-list','-S','apple-tool:,apple:,codesign:','-s','-k',password,keychain]);
   security(['list-keychains','-d','user','-s',keychain]);
-  const identity = JSON.parse(fs.readFileSync('packaging/gpui.json','utf8')).macos.signingIdentity;
+  const identity = JSON.parse(fs.readFileSync('packaging/nsh.json','utf8')).macos.signingIdentity;
   const identities = security(['find-identity','-v','-p','codesigning',keychain]);
   if (!identities.stdout.includes(`"${identity}"`)) throw new Error('Approved Developer ID identity is unavailable in the temporary keychain');
   fs.unlinkSync(certificate);

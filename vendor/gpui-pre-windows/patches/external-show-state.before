@@ -1,2 +1,0 @@
-    #[inline]
-    pub(crate) fn is_fullscreen(&self) -> bool {

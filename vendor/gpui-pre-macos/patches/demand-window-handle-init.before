@@ -1,1 +1,0 @@
-            let mut window = Self(state, marker, metal_frames);

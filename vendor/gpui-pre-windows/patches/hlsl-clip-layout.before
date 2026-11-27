@@ -1,4 +1,0 @@
-    Corners corner_radii;
-};
-
-struct PolychromeSpriteVertexOutput

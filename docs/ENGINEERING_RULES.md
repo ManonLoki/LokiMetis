@@ -2,7 +2,7 @@
 
 GUI 版本/兼容、性能和打包方案按 [GUI 工程索引](GUI_ENGINEERING.md) 分派；只在当前任务需要时读取对应 Skill。
 
-本文件是本项目文件、中文注释、依赖、测试、文档事件及例外的详细事实源。当前为终端 GPUI 项目，不适用 Tauri/WebView/React/Mantine 规则；设计目录作为受管知识完整保留，按框架精确读取。
+本文件规定本项目文件、中文注释、依赖、测试、文档事件及例外。当前项目使用 NSH 的原生后端，界面和控件规则见 [DESIGN.md](../DESIGN.md)。
 
 实际依赖调整、文件能力、外部进程、core 边界专项审查分别路由到 `$desktop-manage-dependencies`、`$desktop-add-file-operations`、`$desktop-add-external-process`、`$desktop-review-core-boundaries`，不因保留 Skill 自动运行。ADR 与重要交接由 `$desktop-record-adr`、`$desktop-handoff-project` 按各自事件触发；更新日志只读预览由 `$desktop-inspect-release-notes` 承接。提交消息使用中文摘要和正文，由提交 Skill 校验并在提交后复读。
 
@@ -18,9 +18,9 @@ GUI 版本/兼容、性能和打包方案按 [GUI 工程索引](GUI_ENGINEERING.
 - GUI 薄层仅装配运行时/驱动、解析接口语法、展示/交互状态、调用 core 并映射结果/错误；薄层按职责而非行数判断。多 core 调用间的业务条件/重试/编排提升为一个 core 用例。
 - 文件/网络/外部进程/OS 具体驱动集中在明确能力模块，允许什么及结果如何改变业务状态由 core 决定；仅真实边界需要才定义运行时中立接口。
 - 托盘、自启、单实例、热键、窗口偏好及页面会话属于 adapter；触发业务效果仍调用 core。单实例只恢复窗口，空热键合同不得占用系统键位；退出只释放 owned 资源。
-- 已确认九字段由 GUI_APP_PROFILE 唯一保存，字段顺序与值不猜测、不遗漏；能力修改须明确授权，禁用能力不接入依赖、运行时模块、翻译键、设置开关、路由或专属资源。GPUI 深链接、updater 与通用 dialog 当前 unavailable。
-- GPUI 主线程拥有原生事件循环；handler/render 不做磁盘/网络/外部进程阻塞。长任务有 owner、取消、有界队列和退出回收，不建嵌套 runtime 或无界 detached worker。偏好只在启动事件循环前有界读取，后台原子写，正常不可取消退出等待最后快照和日志刷新。
-- GUI 身份、主题、设置、条件支持页和侧栏依照 profile 与 GPUI 标准。语言来自真实 sys_locale，未知回退英文；显式语言/三态主题优先，系统主题读取真实 WindowAppearance。首次/无效窗口居中 1440×900、最小 960×640，只恢复仍与显示器相交的尺寸/位置/最大化，不恢复隐藏/最小化/全屏。
+- 已确认九字段由 GUI_APP_PROFILE 保存。权限或产品能力变化须明确授权。NSH 提供原生对话框，更新检查仍使用产品已有手动入口。
+- NSH 拥有原生事件循环。界面处理和渲染不执行阻塞 I/O。长任务绑定 owner 和取消，队列有界并有退出回收。偏好在启动时有界读取，后台原子写，正常退出等待最后快照和日志刷新。
+- GUI 身份、主题、设置和侧栏见 profile 与 DESIGN.md。语言来自当前系统，未知时回退英文。主题支持浅色、深色和跟随系统。主窗默认 1440×900，最小 960×640，位置恢复依赖目标平台支持。
 - 控件动作绑定在语义控件本身，父 Card/行/单元格不得代理 Switch、按钮或链接；保留完整可访问名称与说明，回归覆盖控件和周围区域。
 - 普通页面会话由原生根视图持有，在同进程跨页/隐藏/唤醒保留、退出重置；不写配置文件/数据库或镜像 core 权威状态。查询范围变化页码归 1，仅成功且当前非第一页为空才回退，加载/取消/错误不回退。
 - 三候选 Logo 按稳定 candidate-1/2/3 原始顺序同时展示，选择前不检查或处理；选择后只验证/标准化选中项。可见构图/颜色改变须重新确认；精确母版、衍生图标与摘要进入 profile。品牌媒体保留来源/许可责任，未选赞助媒体不进入应用；展示支付材料不授权支付。
@@ -57,7 +57,7 @@ GUI 版本/兼容、性能和打包方案按 [GUI 工程索引](GUI_ENGINEERING.
 - 工具生成且禁止手工编辑的锁文件/生成物，以及原样内嵌且明确隔离的第三方文件，不属于人工维护文件。这是封闭的范围定义，不是任意路径豁免；生成器、模板、补丁和维护说明仍按自身文件类型受分层规模治理。
 - 封存生成物由行数工具的 `verified_generated.mjs` 精确登记，包含历史 `.archify/architecture-lokimetris-20261011-2240/lokimetris.html` 和当前 `.archify/architecture-desktop-20261022-144530/desktop.html`；完成回执分别绑定历史目录的 `lokimetris.finalize.json` 与当前目录的 `review-2/desktop.finalize.json`。必须同时通过固定生成物路径/字节数/SHA-256、固定完成回执路径/字节数/SHA-256、生成器标记及各阶段同字节回执校验；任一缺失、漂移、文件或父目录链接均失败关闭。相邻文件、同名副本、生成器、模板和完成回执仍按自身类型检查，不对 `.archify/` 或其它目录整体豁免。
 - 公共 `check_file_line_limits.mjs` 及其测试与上游原样同步；`scripts/check_project_line_limits.mjs` 复用公共扫描、阈值与退出码，只移除已通过上述固定登记校验的精确路径，保留所有公共扫描错误并合并登记错误。两个登记器及产品场景回归属于本地受保护扩展，不能在工程升级中删除或替换为宽泛目录跳过。
-- 当前原样第三方登记为`vendor/accesskit_macos/source-content.sha256`中的18项、五个GPUI 0.3.11包`vendor/gpui-pre{,-apple,-macos,-windows,-wgpu}/source-content.sha256`中的164／20／15／28／14项，以及`vendor/tray-icon/source-content.sha256`中的26项；GPUI 与 tray-icon 清单路径相对各包的`upstream/`。清单摘要和精确根固定注册于行数检查的`verified_third_party.mjs`。仅清单和逐文件SHA-256均匹配、且路径无链接／越界时排除；额外文件、shim、生成器、补丁、测试及维护说明照常计数。原样内容缺失或漂移必须失败，不能改成整个vendor目录跳过。
+- 迁移前 GPUI 及相关补丁的第三方原样登记可从 `v0.13.1-20261105` 追溯。当前 NSH 从 Cargo 声明解析。只有实际采用并核验的原样第三方内容可按精确摘要排除，维护的桥接与测试照常计数。
 - 文件规模治理与职责判断同时成立：文件未达到对应建议阈值不证明职责合理，adapter 未超限也不证明其符合 core-first；语义边界仍按本节其余规则审查。
 
 ## 3. 中文代码注释

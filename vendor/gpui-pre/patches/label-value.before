@@ -1,3 +1,0 @@
-        if let Some(label) = &self.aria.label {
-            node.set_label(label.to_string());
-        }

@@ -1,5 +1,0 @@
-    Corners corner_radii;
-    Bounds rounded_clip_bounds;
-};
-
-struct PolychromeSpriteVertexOutput

@@ -1,2 +1,0 @@
-        lock.move_traffic_light();
-        lock.start_display_link(&window_state);

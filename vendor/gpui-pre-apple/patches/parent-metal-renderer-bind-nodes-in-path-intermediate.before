@@ -1,1 +1,0 @@
-        command_encoder.setRenderPipelineState(&self.paths_rasterization_pipeline_state);

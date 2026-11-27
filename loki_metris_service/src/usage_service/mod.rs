@@ -25,7 +25,7 @@ mod pet;
 mod skins;
 mod skin_import;
 pub use skin_import::SkinImportLease;
-pub use skins::{SkinCatalogEntry, SkinPreviewFormat};
+pub use skins::{SkinCatalog, SkinCatalogEntry, SkinPreviewFormat};
 mod skin_resources;
 pub use skin_resources::resource_root as skin_resource_root;
 pub use pet::PetShutdownPlan;
@@ -150,18 +150,31 @@ impl UsageService {
     pub fn start_test_monitoring_at(&self, path: PathBuf) -> Result<(), &'static str> {
         self.start_monitoring_at(path)
     }
-    /// 事件循环前建立应用 runtime；所有存储仍限定在产品的独立目录。
-    pub fn new() -> Result<Arc<Self>, &'static str> {
+    /// 生产数据目录不受开发配置覆盖影响，用于比较实例归属。
+    fn default_data_directory() -> Option<PathBuf> {
         #[cfg(target_os = "macos")]
         let directory = current_user_home().map(|home| home.join("Library/Application Support/app-loki-metris/data"));
         #[cfg(target_os = "windows")]
         let directory = std::env::var_os("LOCALAPPDATA").map(PathBuf::from).map(|root| root.join("app-loki-metris/data"));
         #[cfg(not(any(target_os = "macos", target_os = "windows")))]
         let directory = current_user_home().map(|home| home.join(".local/share/app-loki-metris"));
+        directory
+    }
+
+    /// 显式数据根独立于正式数据库时，桌面宿主也使用自己的进程、偏好和中继路径。
+    pub fn isolated_data_directory() -> Option<PathBuf> {
+        let selected = std::env::var_os("LOKI_METRIS_DATA_DIR").map(PathBuf::from)?;
+        let same = Self::default_data_directory().is_some_and(|normal| {
+            selected == normal || std::fs::canonicalize(&selected).ok().zip(std::fs::canonicalize(normal).ok()).is_some_and(|(left, right)| left == right)
+        });
+        (selected.is_absolute() && !same).then_some(selected)
+    }
+
+    /// 事件循环前建立应用 runtime；所有存储仍限定在产品的独立目录。
+    pub fn new() -> Result<Arc<Self>, &'static str> {
+        let directory = Self::default_data_directory();
         let override_directory = std::env::var_os("LOKI_METRIS_DATA_DIR").map(PathBuf::from);
-        let isolated = override_directory.as_ref().is_some_and(|selected| directory.as_ref().is_none_or(|normal| {
-            selected != normal && std::fs::canonicalize(selected).ok().zip(std::fs::canonicalize(normal).ok()).is_none_or(|(a,b)| a != b)
-        }));
+        let isolated = Self::isolated_data_directory().is_some();
         let directory = override_directory.or(directory)
             .filter(|path| path.is_absolute()).ok_or("usage_directory_unavailable")?;
         let service = Self::in_directory_profile(directory, isolated)?;
@@ -208,6 +221,9 @@ impl UsageService {
 
     /// 原生启动拥有独立中继任务，配置未读成功前监听门禁始终为空。
     pub fn start_monitoring(&self)->Result<(), &'static str> {
+        if self.context.devices.isolated {
+            return self.start_monitoring_at(self.context.directory.join("monitor").join(loki_metris_core::HOOK_RELAY_RENDEZVOUS_FILENAME));
+        }
         let rendezvous=crate::monitor::relay::hook_relay_rendezvous_path().map_err(|_|"monitor_rendezvous_unavailable")?;
         self.start_monitoring_at(rendezvous)?;
         let executable=std::env::current_exe().map_err(|_|"hook_executable_unavailable")?;

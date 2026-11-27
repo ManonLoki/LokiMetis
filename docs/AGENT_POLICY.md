@@ -15,7 +15,7 @@ post_release_action: push_release_branch
 
 本文件是本项目 Agent 能力、用户可见 Task 自动拆分、候选冒烟偏好、E2E 建议默认值和发布后动作的唯一持久事实来源。五项能力仅 enabled/disabled，post_release_action 仅 local_package/push_release_branch，确认元数据来自本次用户表单，不允许 pending。Git 发布在本地默认主分支与 tag 完成，之后执行并检测本次冻结的发布后动作。
 
-GUI 框架取根 Cargo metadata，本项目明确为 gpui，不增加策略字段。已确认九字段与空热键 action contract 取 GUI_APP_PROFILE，不重复询问；用户已选择保留中性行为。GPUI 使用原生 Rust、Node.js/pnpm 工程入口及独立 GPUI 打包 Skill，不进入 Tauri 插件/前端/初始化 E2E 路线。
+GUI 框架取根 Cargo metadata，目前使用 NSH。已确认九字段与空热键 action contract 取 GUI_APP_PROFILE。开发和打包使用根 `pnpm dev` 与 `pnpm run nsh:package` 入口。
 
 ## 字段语义
 
@@ -70,8 +70,8 @@ Task 标题、编号、四种进度及真实绑定的操作合同统一见 `$des
 
 - 日常直接实施，只运行必要相关非空测试，不自动追加计划、全仓检查、构建、E2E 或人工复核。
 - parallel_worktree_subagents 只控制当前 Task 内部受管并行 Worktree，不自动创建左侧 Task；当前关闭，读取型协作不形成写入 Worktree。
-- 普通 GPUI 本地试包使用 $desktop-build-gpui-release 的 local 模式，不升级为发布候选，不生成发布日志、上下文、release/、提交或 tag。
-- Linux GNU x64/ARM64的同系统构建、交叉目标依赖与deb/tar.gz打包按`docs/LINUX_GPUI_TOOLCHAIN.md`及本项目保留的GPUI Skill执行；宿主单元测试不替代交叉目标运行证据。不改变已确认的发布后动作或当前候选的独立选择。
+- 普通 NSH 本地试包使用 `pnpm run nsh:package` 的 `local` 模式，产物位于忽略的 `target/` 目录。
+- Linux GNU x64 / ARM64 的同系统构建和 GTK 依赖见 [GUI 工程索引](GUI_ENGINEERING.md)。宿主单元测试与目标平台图形会话分别取证。
 - 发布候选需 clean 已发布默认主分支/tag，运行项目全部非空单元测试，每次单独解析 e2eSelection。当前请求明确时复用；否则先读 e2e_hint 建议再询问一次，产品/渠道硬要求优先。只把本次选择写候选证据，不改本策略。
 - E2E 启用时只运行完整最终候选；禁用记录 Not run、原因和风险。acceptance_smoke 的允许不替代产品批准和完整候选要求。GPUI 不使用 Tauri 插件、前端测试或 Tauri 初始化 E2E Skill。
 - macOS 签名默认 disabled/not-requested 且不探测身份；仅已批准配置、当次主动要求或渠道硬要求才启用，签名、公证、stapling 完整执行，不降级。Windows 运行验收只能在真实 Windows 宿主完成。

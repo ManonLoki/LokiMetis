@@ -1,4 +1,0 @@
-            active_descendant: None,
-            deferred: DeferredA11yState::default(),
-            #[cfg(debug_assertions)]
-            node_info: FxHashMap::default(),

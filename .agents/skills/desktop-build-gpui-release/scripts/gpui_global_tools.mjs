@@ -10,7 +10,9 @@ export function findGlobalTool(root, name, platform = process.platform, environm
   const pathValue = Object.entries(environment).find(([key]) => platform === 'win32' ? key.toLowerCase() === 'path' : key === 'PATH')?.[1] ?? '';
   const filename = platform === 'win32' && !name.endsWith('.exe') ? `${name}.exe` : name;
   const project = fs.realpathSync(root);
-  for (const directory of pathValue.split(platform === 'win32' ? ';' : ':')) {
+  // 生产平台与宿主相同。跨平台构建夹具中，Windows 宿主路径的盘符仍是路径的一部分。
+  const separator = platform === 'win32' || process.platform === 'win32' ? ';' : ':';
+  for (const directory of pathValue.split(separator)) {
     if (!path.isAbsolute(directory)) continue;
     const candidate = path.join(directory, filename);
     let actual;

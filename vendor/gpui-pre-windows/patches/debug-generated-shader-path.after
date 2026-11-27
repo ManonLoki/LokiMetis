@@ -1,3 +1,0 @@
-            let shader_path = std::path::PathBuf::from(env!("OUT_DIR"))
-                .join("gpui-patched/src")
-                .join(shader_name)

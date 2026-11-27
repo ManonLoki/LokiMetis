@@ -1,3 +1,0 @@
-                    element_state.prepaint_range = prepaint_start..prepaint_end;
-
-                    return (None, element_state);

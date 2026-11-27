@@ -83,8 +83,8 @@ fn subscriber<W: Write + Send + 'static>(directory: &Path, stderr: W)
 }
 
 /// 仅由主入口初始化一次；失败返回稳定类别，不把用户路径或底层错误写入日志。
-pub fn init() -> Result<WorkerGuard, &'static str> {
-    let directory = directory().ok_or("log_directory_unavailable")?;
+pub fn init(isolated_home: Option<&Path>) -> Result<WorkerGuard, &'static str> {
+    let directory = isolated_home.map(|root| root.join("logs")).or_else(directory).ok_or("log_directory_unavailable")?;
     let (subscriber, guard) = subscriber(&directory, io::stderr())?;
     tracing::subscriber::set_global_default(subscriber).map_err(|_| "log_subscriber_conflict")?;
     Ok(guard)

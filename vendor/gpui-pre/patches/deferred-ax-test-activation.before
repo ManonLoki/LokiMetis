@@ -1,1 +1,0 @@
-    pub fn simulate_scheduled_frame(&self) -> bool {

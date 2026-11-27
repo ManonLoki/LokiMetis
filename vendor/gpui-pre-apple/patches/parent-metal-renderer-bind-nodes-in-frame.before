@@ -1,3 +1,0 @@
-        for batch in scene.batches() {
-            match batch {
-                PrimitiveBatch::Shadows(range) => {

@@ -1,6 +1,5 @@
 //! 设备偏好只保存有限展示字段；有界后台队列合并写入，窗口线程没有磁盘 I/O。
 
-use gpui_kit::{App, Bounds, WindowBounds, point, px, size};
 use loki_metris_core::window_placement::WindowStateV2;
 use std::{fs, io::{Read, Write}, path::PathBuf, sync::{Arc, Mutex, mpsc}, thread};
 
@@ -61,21 +60,6 @@ impl Preferences {
                 }
             }
         }
-    }
-
-    /// 损坏、过大、过小或离开所有显示器的窗口状态采用居中回退。
-    pub fn window_bounds(&self, cx: &App) -> Option<WindowBounds> {
-        let [x, y, width, height] = self.bounds?;
-        if ![x, y, width, height].into_iter().all(f32::is_finite)
-            || !(960. ..=16_384.).contains(&width)
-            || !(640. ..=16_384.).contains(&height) {
-            return None;
-        }
-        let bounds = Bounds::new(point(px(x), px(y)), size(px(width), px(height)));
-        if !cx.displays().iter().any(|display| display.bounds().intersects(&bounds)) {
-            return None;
-        }
-        Some(if self.maximized { WindowBounds::Maximized(bounds) } else { WindowBounds::Windowed(bounds) })
     }
 
     /// 白名单格式不反序列化可执行内容，未知或损坏字段使用默认值。
@@ -227,13 +211,6 @@ impl Writer {
     #[cfg(test)]
     pub(crate) fn in_memory(preferences:Preferences)->Self {start_writer(Storage::Memory,preferences)}
 
-    /// 测试持有既有几何锁，确定性阻止 worker 写入及发送回执，释放后恢复原有流程。
-    #[cfg(test)]
-    pub(crate) fn pause_worker_for_test(&self) -> impl Drop + '_ {
-        self.geometry
-            .lock()
-            .unwrap_or_else(std::sync::PoisonError::into_inner)
-    }
 }
 
 /// 路径采用各平台常见用户目录，没有可用用户根时只保留进程内偏好。

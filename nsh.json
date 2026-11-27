@@ -1,0 +1,11 @@
+{
+  "name": "LokiMetris",
+  "id": "com.loki-metris.app",
+  "version": "0.14.1",
+  "rust": "loki_metris_gui",
+  "root": "App",
+  "theme": "loki_metris_gui/theme.json",
+  "appearance": "system",
+  "icon": "loki_metris_gui/assets/logo.png",
+  "application": { "quitMode": "explicit" }
+}

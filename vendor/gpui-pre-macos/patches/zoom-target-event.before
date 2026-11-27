@@ -1,1 +1,0 @@
-extern "C" fn window_did_resize(this: &AnyObject, _: Sel, _: *mut AnyObject) {

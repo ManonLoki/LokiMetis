@@ -129,9 +129,11 @@ export function executeBuild(options, hooks = {}) {
   const root = safeRoot(options.root), run = hooks.run ?? commandRunner(root);
   const platform = hooks.platform ?? process.platform, environment = hooks.env ?? process.env;
   if (platform === 'linux' && options.command !== 'icons') return executeLinuxBuild(options, { ...hooks, run });
-  const identity = gitIdentity(root,run), config = readConfig(root);
+  const identity = gitIdentity(root,run);
   const lockPolicy = readDependencyLockPolicy(root);
   const metadata = JSON.parse(run('cargo',cargoArguments(['metadata','--no-deps','--format-version','1'],lockPolicy)).stdout);
+  const framework = metadata.metadata?.['agent-first-harness']?.['gui-framework'];
+  const config = readConfig(root,framework);
   const facts = projectFacts(root,metadata,config);
   if (options.command === 'icons') return { files: writeIcons(root,config) };
   if (options.command === 'setup') return { packager: setupPackager(root,run,platform,environment), version: PACKAGER_VERSION };
@@ -163,10 +165,11 @@ export function executeBuild(options, hooks = {}) {
   safePath(root,config.icons[format === 'nsis' ? 'windows' : 'macos'],{ type: 'file' });
   if (format === 'dmg') safePath(root,config.macos.background,{ type: 'file' });
   const buildRun = randomUUID();
-  const plan = { buildRun, mode: options.mode, project: facts.project, version: facts.version, target, format, package: config.package, binary: config.binary, lockPolicy, signing, ...(candidate ? { sourceCommit: context.sourceCommit, ...selections } : { sourceCommit: identity.commit, dirty: identity.dirty }) };
+  const plan = { buildRun, mode: options.mode, project: facts.project, version: facts.version, guiFramework: framework, target, format, package: config.package, binary: config.binary, lockPolicy, signing, ...(candidate ? { sourceCommit: context.sourceCommit, ...selections } : { sourceCommit: identity.commit, dirty: identity.dirty }) };
   if (options.command === 'preview') return { ...plan, tool: findGlobalTool(root,'cargo-packager',platform,environment) ? 'present-version-unchecked' : 'setup-required' };
   const tool = requirePackager(root,run,platform,environment);
-  assertIgnored(run,'target/gpui-packaging/.gpui-private');
+  const workPath = `target/${framework}-packaging`;
+  assertIgnored(run,`${workPath}/.private`);
   if (candidate) {
     run(process.execPath,[safePath(root,'.agents/skills/desktop-manage-version/scripts/version_gate.mjs',{ type: 'file' }),'check','--project-root',root,'--phase','release']);
     assertIgnored(run,'release/.gpui-candidate');
@@ -174,9 +177,9 @@ export function executeBuild(options, hooks = {}) {
     isolateRelease(root);
   }
   (hooks.locks ?? assertDependencyLocks)(root,{ rustTestManifests: facts.manifests });
-  const workRoot = safePath(root,'target/gpui-packaging',{ missing: true }); fs.mkdirSync(workRoot,{ recursive: true });
+  const workRoot = safePath(root,workPath,{ missing: true }); fs.mkdirSync(workRoot,{ recursive: true });
   const work = fs.mkdtempSync(path.join(workRoot,'build-'));
-  const cargoDirectory = safePath(root,'target/gpui-packaging/cargo-cache',{ missing: true });
+  const cargoDirectory = safePath(root,`${workPath}/cargo-cache`,{ missing: true });
   const notesFile = path.join(work,'release_notes.rs');
   if (embedNotes) fs.writeFileSync(notesFile,renderReleaseNotesRust(notes),{ flag: 'wx' });
   const env = buildEnvironment(config,target,cargoDirectory,embedNotes,notesFile,environment);
@@ -192,7 +195,7 @@ export function executeBuild(options, hooks = {}) {
   if (executables.length !== 1) throw new Error('Cargo did not report exactly one GUI executable');
   const binary = safePath(cargoDirectory,path.relative(cargoDirectory,executables[0]).split(path.sep).join('/'),{ type: 'file' });
   if (embedNotes && !containsBytes(binary,notes.bytes)) throw new Error('GUI binary lacks this release\'s verified update-log bytes; connect the GPUI build.rs/release-notes UI contract');
-  if (!isDeepStrictEqual(readConfig(root),config)) throw new Error('GPUI packaging config changed during build');
+  if (!isDeepStrictEqual(readConfig(root,framework),config)) throw new Error('desktop packaging config changed during build');
   fs.mkdirSync(path.join(work,'binaries'));
   const packagedBinary = path.join(work,'binaries',config.binary + (format === 'nsis' ? '.exe' : ''));
   fs.copyFileSync(binary,packagedBinary);
@@ -247,7 +250,7 @@ export function executeBuild(options, hooks = {}) {
   const digest = sha256(artifact);
   assertSourceStable(root,run,identity);
   assertResourcesStable(root,config,info.platform,candidate,resources);
-  if (!isDeepStrictEqual(readConfig(root),config)) throw new Error('GPUI packaging config changed during packaging');
+  if (!isDeepStrictEqual(readConfig(root,framework),config)) throw new Error('desktop packaging config changed during packaging');
   if (candidate && !isDeepStrictEqual((hooks.context ?? releasedContext)(root,facts),context)) throw new Error('release context changed before manifest');
   const output = candidate ? fs.mkdtempSync(path.join(root,'.release-clean.gpui-stage-')) : fs.mkdtempSync(path.join(workRoot,'local-'));
   fs.copyFileSync(artifact,path.join(output,filename));

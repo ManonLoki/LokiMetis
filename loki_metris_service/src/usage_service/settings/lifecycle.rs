@@ -36,7 +36,14 @@ async fn startup_cleanup(context:Arc<super::super::ServiceContext>,shutdown:&mut
 
 /// 当前时刻作为输入让宿主接线的边界回归可重复，日期算法仍由 core 决定。
 async fn startup_cleanup_at(context:Arc<super::super::ServiceContext>,shutdown:&mut super::super::background::BackgroundTaskShutdown,observed_at_epoch_ms:i64)->Result<(),&'static str> {
-    let settings=context.settings.snapshot().await?;
+    let settings = tokio::select! {
+        biased;
+        _ = shutdown.cancelled() => return Ok(()),
+        settings = context.settings.snapshot() => match settings {
+            Err(_) if shutdown.is_cancelled() => return Ok(()),
+            result => result?,
+        },
+    };
     let cutoff=retention_cutoff_epoch_ms(settings.retention_days,observed_at_epoch_ms,&TimeStandard::Local,&jiff::tz::TimeZone::system()).map_err(|_|"usage_retention_invalid")?;
     let permit=tokio::select! {
         biased;

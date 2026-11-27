@@ -1,4 +1,19 @@
-# GPUI 工程方案索引
+# 原生桌面工程索引
+
+当前应用使用根 Cargo 中固定的 NSH 0.7.2，以 Rust 组件启动 Win32、AppKit 或 GTK。业务仍由 `loki_metris_service` 及其共享 crate 提供。界面约定见 [DESIGN.md](../DESIGN.md)，窗口、退出与数据隔离见 [Rust / NSH 工程基线](RUST_CLI_TEMPLATE.md)。
+
+| 目的 | 入口 |
+| --- | --- |
+| 运行完整开发版 | `pnpm dev` |
+| 检查 NSH 组件入口 | `nsh check`，使用 0.7.2 CLI |
+| 工作区回归 | `pnpm test` 及 `pnpm validate` |
+| Windows x64 NSIS | `pnpm run nsh:package build --root . --mode local --target x86_64-pc-windows-msvc --format nsis` |
+| macOS App / DMG | `pnpm run nsh:package build --root . --mode local --format dmg`，原生 macOS 14+ 宿主 |
+| Linux deb / tar.gz | `pnpm run nsh:package build --root . --mode local --target x86_64-unknown-linux-gnu --format deb`，ARM64 使用 `aarch64-unknown-linux-gnu` |
+
+Linux 使用 GTK 4.14 或更新版本。已有 Debian 或 Ubuntu 工具链可用 `bash .agents/skills/desktop-check-development-environment/scripts/linux-gpui-dependencies.sh --framework nsh --check-only --target <triple>` 核对。NSH 的 GTK 后端由桌面环境决定浮窗位置、层级和任务栏展示。局域网配对、托盘和通知仍需在目标系统的图形会话中验证。
+
+## GPUI 迁移前工程记录
 
 本文按任务组织 GUI 依赖版本、实现方案、性能和打包知识。根 Cargo 决定实际框架/接口/目标/版本；中性 renderer、已有产品接线与目标运行证据分别判断。普通实现只读命中主题，不自动初始化、升级依赖、跑基准或构建。
 

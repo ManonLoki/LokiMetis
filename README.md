@@ -2,7 +2,7 @@
 
 **移动展示终端：[LokiMetisMobileDisplay](https://github.com/ManonLoki/LokiMetisMobileDisplay)** —— 在 Android、iPhone、iPad、Apple Watch 和小组件上查看电脑数据。
 
-LokiMetris 是面向 Windows、macOS 与 Linux 的原生桌面应用，用来查看 AI 编程工具的 Token 用量、账户额度与 Agent 活动。它把用量看板、Hooks 监控、桌宠、应用换肤和移动设备联动放在一起，使用 Rust 与 GPUI 构建，无需 WebView。
+LokiMetris 是面向 Windows、macOS 与 Linux 的原生桌面应用，用来查看 AI 编程工具的 Token 用量、账户额度与 Agent 活动。它把用量看板、Hooks 监控、桌宠、应用换肤和移动设备联动放在一起，使用 Rust 与 NSH 0.7.2 的原生后端构建。
 
 [下载桌面版](https://github.com/ManonLoki/LokiMetis/releases/latest) · [查看版本更新](https://github.com/ManonLoki/LokiMetis/releases)
 
@@ -118,7 +118,7 @@ LokiMetris 是面向 Windows、macOS 与 Linux 的原生桌面应用，用来查
 | macOS | Apple Silicon（ARM64） | `.dmg` |
 | Linux | AMD64 / ARM64（GNU） | `.deb`、`.tar.gz` |
 
-Linux 的运行库要求以安装包声明为准；桌宠需要 X11 / XWayland，纯 Wayland 当前不支持桌宠所需的全局定位与置顶。托盘显示取决于桌面环境是否提供 StatusNotifierItem 支持。
+NSH 版需要 Windows 10 1809 或更新版本、macOS 14 或更新版本，或 GTK 4.14 及更新版本的 Linux。Linux 的窗口定位和层级由合成器管理，托盘依赖桌面环境提供 StatusNotifierItem 支持。旧版包内界面见下方历史截图。
 
 ## 详细使用教程
 
@@ -247,7 +247,7 @@ GIF、APNG、动态 WebP 可用于动画展示。正在被展示配置引用的�
 3. 选择 **1×1、1×2、2×1、1×3、3×1、2×2** 布局，调整 **桌宠大小**；使用浮窗底部的上一页、下一页查看其余位置。
 4. 按需设置 **始终置顶**、**锁定位置和大小**、**鼠标穿透**。开启穿透后浮窗不接收鼠标，可从系统托盘或主窗口的桌宠设置恢复。
 
-“返回主界面”可恢复主窗口；“隐藏到系统托盘”可收起浮窗。Linux 桌宠需要 X11 / XWayland，纯 Wayland 当前不支持。
+“返回主界面”可恢复主窗口，托盘和主界面设置均可切换桌宠显隐。Linux NSH 后端由桌面环境决定浮窗定位和层级。
 
 <details>
 <summary>查看桌宠设置截图</summary>
@@ -308,7 +308,7 @@ Codex、Claude Code 与 Grok 的本机会话统计写入 LokiMetris 自己的派
 
 ## 从源码运行
 
-需要 Rust ≥ 1.98.1、Node.js ≥ 24.21.0、pnpm ≥ 12.4.1，以及当前平台的原生编译工具。Linux 依赖与双架构构建说明见 [Linux GPUI 工程知识库](docs/LINUX_GPUI_TOOLCHAIN.md)。
+需要 Rust ≥ 1.98.1、Node.js ≥ 24.21.0、pnpm ≥ 12.4.1，以及当前平台的原生编译工具。安装包使用应用同一 Rust 入口，保留 `--loki-metris-hook-relay`。各平台命令和运行要求见 [GUI 工程索引](docs/GUI_ENGINEERING.md)。
 
 ```sh
 git clone https://github.com/ManonLoki/LokiMetis.git
@@ -318,7 +318,7 @@ pnpm run dev
 
 `pnpm run dev` 会通过 Cargo 启动 GUI，并设置源码中的皮肤资源目录。Node.js/pnpm 仅用于工程脚本，根工程没有 npm 第三方依赖。
 
-macOS 需要完整 App bundle 身份时，可运行 `pnpm run gpui:preview` 准备本地预览 App；该命令不会自动启动 App。
+macOS 可运行 `pnpm run nsh:preview` 准备带完整 bundle 身份的本地预览 App，生成后可从 Finder 打开。
 
 调试时可用绝对路径环境变量 `LOKI_METRIS_DATA_DIR` 指定业务数据目录。它不改变原始会话来源、GUI 偏好目录或系统集成设置。Bash 示例：
 
@@ -328,12 +328,12 @@ LOKI_METRIS_DATA_DIR="$PWD/target/dev-data" pnpm run dev
 
 ## 技术与目录
 
-Rust 2024、GPUI / gpui-kit 原生界面，SeaORM + SQLite 存储派生数据，Tokio 运行后台服务，rust-i18n 提供中英界面。
+Rust 2024、NSH 原生界面，SeaORM + SQLite 存储派生数据，Tokio 运行后台服务，rust-i18n 提供中英界面。
 
 ```text
 .
 ├── loki_metris_core/           # 业务规则、用量统计、监控与设备领域逻辑
-├── loki_metris_gui/            # GPUI 界面、桌宠、原生系统集成与数据读取
+├── loki_metris_gui/            # NSH 界面、桌宠与原生系统集成
 ├── loki_metris_pairing/        # 共享配对与加密协议
 ├── loki_metris_mobile_bridge/  # 共享移动状态机与 C ABI；JNI / Swift 调用侧在移动仓库
 ├── vendor/                    # 原生依赖兼容补丁
@@ -351,13 +351,13 @@ Rust 2024、GPUI / gpui-kit 原生界面，SeaORM + SQLite 存储派生数据，
 
 [查看大图](.archify/architecture-desktop-20261022-144530/visual-check/desktop.visual-check.2048x1320.light.png) · [Archify 交互图](.archify/architecture-desktop-20261022-144530/desktop.html) · [架构说明与源码位置](docs/ARCHITECTURE.md)
 
-- **界面与后台**：GPUI 主线程负责看板、桌宠和原生交互；`UsageService` 通过后台任务与查询回执连接界面和数据驱动，磁盘与网络操作在后台执行。
+- NSH 负责看板、桌宠和原生交互。`UsageService` 通过后台任务与查询回执连接界面和数据驱动，磁盘与网络操作在后台执行。
 - **业务与存储**：`loki_metris_core` 提供 Token 核算、时间窗口、Hooks 状态机、布局投影和 SQLite 持久层；GUI 中的来源适配器负责发现、读取与解析本机会话。
 - **共享协议与移动联动**：`loki_metris_pairing` 提供共享配对与加密规则，`loki_metris_mobile_bridge` 编入移动 App。桌面设备服务负责发现、配对、图文推送及只读摘要，手机、Watch 与小组件按各自通道接收。
 
 交互图可下载后在浏览器打开，节点附有对应源码位置。移动端的连接、缓存与平台模块关系见[移动架构说明](https://github.com/ManonLoki/LokiMetisMobileDisplay/blob/main/docs/07-当前架构.md)。
 
-进一步阅读：[文档导航与事实来源](docs/README.md)、[当前架构与 Archify 图](docs/ARCHITECTURE.md)、[技术选型与依赖](docs/TECHNOLOGY.md)、[Rust / GPUI 运行时与命令](docs/RUST_CLI_TEMPLATE.md)、[Hooks 协议](docs/HOOKS_PROTOCOLS.md)、[设备联动协议](docs/DEVICE_LINK_PROTOCOL.md)、[已知问题](docs/TECH_DEBT.md)。
+进一步阅读 [文档导航与事实来源](docs/README.md)、[架构](docs/ARCHITECTURE.md)、[技术选型与依赖](docs/TECHNOLOGY.md)、[Rust / NSH 运行时与命令](docs/RUST_CLI_TEMPLATE.md)、[Hooks 协议](docs/HOOKS_PROTOCOLS.md)、[设备联动协议](docs/DEVICE_LINK_PROTOCOL.md)、[已知问题](docs/TECH_DEBT.md)。
 
 ## 许可
 

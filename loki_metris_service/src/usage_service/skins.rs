@@ -23,6 +23,7 @@ pub enum SkinPreviewFormat {
 }
 
 /// 已在后台阻塞岛解码的预览原图字节；UI 层再转换为原生图片，主线程不解 Base64 或读取文件。
+#[derive(PartialEq, Eq)]
 pub struct SkinPreview {
     /// 图片格式。
     pub format: SkinPreviewFormat,
@@ -31,6 +32,7 @@ pub struct SkinPreview {
 }
 
 /// 目录中的一个皮肤及其可选预览。
+#[derive(PartialEq, Eq)]
 pub struct SkinCatalogEntry {
     /// 皮肤描述；预览 data URL 已清空，避免同时保留两份编码。
     pub skin: SkinDescriptor,
@@ -39,6 +41,7 @@ pub struct SkinCatalogEntry {
 }
 
 /// 目录成功与否是单一事实，失败不以空资源库替代。
+#[derive(PartialEq, Eq)]
 pub struct SkinCatalog {
     /// 目录中的全部皮肤。
     pub entries: Vec<SkinCatalogEntry>,

@@ -1,2 +1,0 @@
-            content_mask_stack: Vec::new(),
-            hitbox_exclusions: Vec::new(),

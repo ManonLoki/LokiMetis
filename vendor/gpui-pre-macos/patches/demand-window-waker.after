@@ -1,7 +1,0 @@
-    /// 注册回调后申请首帧；可见后端随同一窗口状态启动，隐藏时保留需求。
-    fn on_request_frame(&self, callback: Box<dyn FnMut(RequestFrameOptions)>) {
-        let mut state = self.0.lock();
-        state.request_frame_callback = Some(callback);
-        state.frame_demand.request();
-        state.start_display_link(&self.0);
-    }

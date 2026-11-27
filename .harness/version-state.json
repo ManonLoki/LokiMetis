@@ -104,7 +104,8 @@
     "LMDESK-TODAY-UNREADY-AGENT-TOTAL-001",
     "LMDESK-DEVICE-FALLBACK-ASSET-001",
     "LMDESK-TERMINAL-PET-PANEL-RULE-001",
-    "LMDESK-RELEASE-WINDOWS-TOKEN-TEST-EXCEPTION-20261105"
+    "LMDESK-RELEASE-WINDOWS-TOKEN-TEST-EXCEPTION-20261105",
+    "LM-STARTUP-CLEANUP-SHUTDOWN"
   ],
   "applied_reconciliations": [
     {
@@ -132,19 +133,24 @@
       "required_version": "0.5.0"
     }
   ],
-  "cycle_base_version": "0.13.0",
-  "feature_bump_applied": false,
+  "cycle_base_version": "0.13.1",
+  "feature_bump_applied": true,
   "last_release": {
-    "source_commit": "de44d7f016b0aa7d3646f5f51139a12bd0b67874",
-    "version": "0.13.0"
+    "source_commit": "6a97ac3159dd1d01d93d88f2ce33ff8ae97e44f3",
+    "version": "0.13.1"
   },
   "pending_changes": [
     {
-      "change_id": "LMDESK-RELEASE-WINDOWS-TOKEN-TEST-EXCEPTION-20261105",
+      "change_id": "LM-NSH-NATIVE-MIGRATION",
+      "kind": "feature",
+      "required_version": "0.14.0"
+    },
+    {
+      "change_id": "LM-STARTUP-CLEANUP-SHUTDOWN",
       "kind": "bug-fix",
-      "required_version": "0.13.1"
+      "required_version": "0.14.1"
     }
   ],
   "schema_version": 1,
-  "target_version": "0.13.1"
+  "target_version": "0.14.1"
 }

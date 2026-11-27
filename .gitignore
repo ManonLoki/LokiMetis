@@ -16,8 +16,10 @@ pnpm-package.lock
 **/coverage/
 /.vite/
 **/.vite/
+/.nsh/
+**/.nsh/
 
-# 当前构建结果；由适用 GPUI 构建 Skill 在每次候选构建前原子刷新
+# 当前构建结果。候选构建前由原生打包工具原子刷新。
 /release/
 # 原子刷新或候选提交被中断时可能遗留的同根 staging
 /.release-clean.*

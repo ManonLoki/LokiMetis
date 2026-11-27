@@ -1,5 +1,0 @@
-        #[cfg(feature = "parent-rounded-clip")]
-        bind_parent_clips(&command_encoder, &instance_bindings.parent_clip_nodes);
-        for batch in scene.batches() {
-            match batch {
-                PrimitiveBatch::Shadows(range) => {

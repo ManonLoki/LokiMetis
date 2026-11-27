@@ -3,21 +3,22 @@ name = "loki_metris_gui"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
+authors.workspace = true
 
 [dependencies]
+base64.workspace = true
 futures.workspace = true
 anyhow.workspace = true
-uuid.workspace = true
 image.workspace = true
 png.workspace = true
-image-webp.workspace = true
 jiff.workspace = true
 serde_json.workspace = true
 tokio.workspace = true
 tempfile.workspace = true
 loki_metris_core.workspace = true
 loki_metris_service.workspace = true
-gpui-kit.workspace = true
+nsh-core.workspace = true
+nsh-base.workspace = true
 rust-i18n.workspace = true
 sys-locale.workspace = true
 tracing.workspace = true
@@ -26,43 +27,22 @@ tracing-appender.workspace = true
 
 auto-launch.workspace = true
 interprocess.workspace = true
-global-hotkey.workspace = true
-
-[target.'cfg(any(windows, target_os = "macos"))'.dependencies]
-tray-icon.workspace = true
-raw-window-handle.workspace = true
 
 [target.'cfg(windows)'.dependencies]
 windows.workspace = true
+nsh-platform-windows.workspace = true
 
 [target.'cfg(target_os = "linux")'.dependencies]
-# KSNI使用独立D-Bus工作线程，不引入GTK事件循环或AppIndicator系统库。
-tray-icon = { workspace = true, features = ["ksni"] }
-ashpd.workspace = true
-raw-window-handle.workspace = true
-x11rb = { workspace = true, features = ["shape", "randr"] }
+nsh-platform-linux.workspace = true
 dirs.workspace = true
 
 [target.'cfg(target_os = "macos")'.dependencies]
-# 仅macOS Metal启用；其它目标仍使用原图元ABI。
-gpui_apple = { workspace = true, features = ["parent-rounded-clip"] }
-objc2-foundation.workspace = true
-objc2-app-kit.workspace = true
-objc2.workspace = true
-block2.workspace = true
-objc2-user-notifications.workspace = true
-
-
+nsh-platform-macos.workspace = true
 [dev-dependencies]
-zip.workspace = true
 loki_metris_core = { workspace = true, features = ["test-support"] }
 loki_metris_service = { workspace = true, features = ["test-support"] }
-gpui-kit = { workspace = true, features = ["test-support"] }
-
-[[test]]
-name = "element_transform_metal"
-path = "tests/element_transform_metal.rs"
-harness = false
+nsh-engine.workspace = true
+nsh-testing.workspace = true
 
 [features]
 # 仅性能测量使用：LOKI_METRIS_MEASURE_HOME 重定向用户主目录（实现位于 host，经服务层转发）；默认关闭，不进入发布构建。

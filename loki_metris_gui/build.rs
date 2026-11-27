@@ -2,7 +2,7 @@
 
 use std::{env, fs, path::PathBuf};
 
-/// Windows 使用已有 SDK 的资源编译器，把产品 ICO 写入 GPUI 读取的资源 #1。
+/// Windows 使用已有 SDK 的资源编译器，把产品 ICO 写入可执行文件的资源 #1。
 fn embed_windows_icon() {
     if env::var("CARGO_CFG_TARGET_OS").as_deref() != Ok("windows") { return; }
     let icon = PathBuf::from(env::var_os("CARGO_MANIFEST_DIR").unwrap()).join("../packaging/icons/app.ico");

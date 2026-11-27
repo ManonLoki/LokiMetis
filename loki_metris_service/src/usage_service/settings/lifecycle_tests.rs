@@ -53,3 +53,21 @@ fn startup_cleanup_waiting_on_writer_can_shutdown_without_creating_indexes() {
     service.runtime.lock().unwrap().as_ref().unwrap().block_on(service.background.shutdown());assert_eq!(rx.blocking_recv().unwrap(),Ok(()));
     assert!(!directory.exists());drop(permit);service.finish();
 }
+
+/// 关闭信号先到达时，清理不会向已停止接收任务的设置 owner 预约读取。
+#[test]
+fn startup_cleanup_does_not_request_settings_after_owner_shutdown() {
+    let temp = tempfile::tempdir().unwrap();
+    let directory = temp.path().join("data");
+    let service = UsageService::in_directory(directory.clone()).unwrap();
+    let context = service.context.clone();
+    let (tx, rx) = oneshot::channel();
+    service.background.spawn("fixture-cleanup-after-close", move |mut shutdown| async move {
+        shutdown.cancelled().await;
+        let _ = tx.send(startup_cleanup(context, &mut shutdown).await);
+    }).unwrap();
+    service.runtime.lock().unwrap().as_ref().unwrap().block_on(service.background.shutdown());
+    assert_eq!(rx.blocking_recv().unwrap(), Ok(()));
+    assert!(!directory.exists());
+    service.finish();
+}
