@@ -88,28 +88,32 @@ pub(super) fn paired(
     {
         details = details.child(ui::caption(locale.text("devices.seen")));
     }
-    let illustration = artwork(
+    let illustration_label = locale
+        .text("devices.illustration")
+        .replace("{{name}}", &name);
+    let illustration = match artwork(
         info.map(|info| info.platform),
         presence.and_then(|presence| presence.form_factor),
-    );
+    ) {
+        Some(source) => image(source)
+            .app_class("w-[82px] h-[94px] shrink-0")
+            .object_fit(ResizeMode::Contain)
+            .label(illustration_label)
+            .into_element(),
+        None => svg(ImageSrc::svg_markup(include_str!(
+            "../../../assets/icons/devices.svg"
+        )))
+        .app_class("w-[82px] h-[94px] shrink-0 text-muted-foreground")
+        .label(illustration_label)
+        .into_element(),
+    };
     ui::card(Card::Panel)
         .min_w(px(300.0))
         .flex_1()
         .child(
             view()
                 .app_class("flex-row gap-3 items-start")
-                .child(
-                    image(illustration)
-                        .w(px(82.0))
-                        .h(px(94.0))
-                        .flex_shrink_0()
-                        .object_fit(ResizeMode::Contain)
-                        .label(
-                            locale
-                                .text("devices.illustration")
-                                .replace("{{name}}", &name),
-                        ),
-                )
+                .child(illustration)
                 .child(details),
         )
         .child(
@@ -188,45 +192,40 @@ fn watch_card(locale: Locale, connected: bool, watch: &WatchCompanionView) -> Vi
         .child(details)
 }
 
-/// 仅使用已认证平台和形态选图，缺少对应资源时使用通用图标。
-fn artwork(platform: Option<DevicePlatform>, form: Option<DeviceFormFactor>) -> ImageSrc {
-    static PICTURES: [OnceLock<ImageSrc>; 8] = [const { OnceLock::new() }; 8];
-    let (index, image): (usize, Option<&[u8]>) = match (platform, form) {
-        (Some(DevicePlatform::Ios), Some(DeviceFormFactor::Phone)) => (
-            0,
-            Some(include_bytes!("../../../assets/devices/iphone.png")),
-        ),
+/// 仅使用已认证平台和形态选图。
+fn artwork(platform: Option<DevicePlatform>, form: Option<DeviceFormFactor>) -> Option<ImageSrc> {
+    static PICTURES: [OnceLock<ImageSrc>; 7] = [const { OnceLock::new() }; 7];
+    let (index, bytes): (usize, &[u8]) = match (platform, form) {
+        (Some(DevicePlatform::Ios), Some(DeviceFormFactor::Phone)) => {
+            (0, include_bytes!("../../../assets/devices/iphone.png"))
+        }
         (Some(DevicePlatform::Ios), Some(DeviceFormFactor::Tablet)) => {
-            (1, Some(include_bytes!("../../../assets/devices/ipad.png")))
+            (1, include_bytes!("../../../assets/devices/ipad.png"))
         }
         (Some(DevicePlatform::Android), Some(DeviceFormFactor::Phone)) => (
             2,
-            Some(include_bytes!("../../../assets/devices/android-phone.png")),
+            include_bytes!("../../../assets/devices/android-phone.png"),
         ),
         (Some(DevicePlatform::Android), Some(DeviceFormFactor::Tablet)) => (
             3,
-            Some(include_bytes!("../../../assets/devices/android-tablet.png")),
+            include_bytes!("../../../assets/devices/android-tablet.png"),
         ),
         (Some(DevicePlatform::Windows), _) => (
             4,
-            Some(include_bytes!("../../../assets/devices/windows-laptop.png")),
+            include_bytes!("../../../assets/devices/windows-laptop.png"),
         ),
-        (Some(DevicePlatform::Macos), _) => (
-            5,
-            Some(include_bytes!("../../../assets/devices/mac-laptop.png")),
-        ),
+        (Some(DevicePlatform::Macos), _) => {
+            (5, include_bytes!("../../../assets/devices/mac-laptop.png"))
+        }
         (Some(DevicePlatform::Linux), _) => (
             6,
-            Some(include_bytes!("../../../assets/devices/linux-laptop.png")),
+            include_bytes!("../../../assets/devices/linux-laptop.png"),
         ),
-        _ => (7, None),
+        _ => return None,
     };
-    PICTURES[index]
-        .get_or_init(|| {
-            image.map_or_else(
-                || ImageSrc::svg_markup(include_str!("../../../assets/icons/devices.svg")),
-                |bytes| ui::encoded_image("image/png", bytes),
-            )
-        })
-        .clone()
+    Some(
+        PICTURES[index]
+            .get_or_init(|| ui::encoded_image("image/png", bytes))
+            .clone(),
+    )
 }

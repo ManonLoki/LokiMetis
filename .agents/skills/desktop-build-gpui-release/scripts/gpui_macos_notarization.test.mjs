@@ -35,8 +35,14 @@ test('explicit signing requires complete approved authentication before any work
   assert.throws(()=>notarizationEnvironment(config,{}),/regular notarization/);
   const env={LM_NOTARIZATION_KEY_PATH:key,LM_NOTARIZATION_KEY_ID:'ABCDEFGHIJ',LM_NOTARIZATION_ISSUER:appId};
   assert.equal(notarizationEnvironment(config,env).APPLE_API_KEY_PATH,key);
-  fs.symlinkSync(key,path.join(dir,'link.p8'));
-  assert.throws(()=>notarizationEnvironment(config,{...env,LM_NOTARIZATION_KEY_PATH:path.join(dir,'link.p8')}),/regular notarization/);
+  const link = path.join(dir, 'link.p8');
+  if (process.platform === 'win32') {
+    const target = fs.mkdtempSync(path.join(dir, 'junction-target-'));
+    fs.symlinkSync(target, link, 'junction');
+  } else {
+    fs.symlinkSync(key, link, 'file');
+  }
+  assert.throws(() => notarizationEnvironment(config, { ...env, LM_NOTARIZATION_KEY_PATH: link }), /regular notarization/);
 });
 
 test('both notarizations and enabled distribution policy precede accepted evidence',()=>{

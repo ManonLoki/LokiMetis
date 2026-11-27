@@ -416,6 +416,6 @@ fn navigation(entry: Page, page: Signal<Page>, locale: Locale) -> impl IntoEleme
         .accessibility_label(move || Some(SharedString::from(label())))
         .selected(move || page.get() == entry)
         .on_press(move || page.set(entry))
-        .child(image(ImageSrc::svg_markup(entry.icon())).app_class("w-[22px] h-[22px]"))
+        .child(svg(ImageSrc::svg_markup(entry.icon())).app_class("w-[22px] h-[22px]"))
         .child(text(label).app_class("w-full text-center text-xs"))
 }
