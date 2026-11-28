@@ -1,17 +1,17 @@
 {
   "schemaVersion": 3,
-  "sourceHead": "d3b8a96e047b992b0e2e6bec646f266d7417e287",
-  "version": "0.13.1",
-  "releaseDate": "2026-11-05",
-  "expectedTag": "v0.13.1-20261105",
+  "sourceHead": "be03179153ecd00aea10c9946a926775c78c35ff",
+  "version": "0.14.1",
+  "releaseDate": "2026-11-28",
+  "expectedTag": "v0.14.1-20261128",
   "defaultBranch": "main",
   "releaseReview": {
     "selection": "enabled",
     "status": "passed",
-    "scopeBase": "de44d7f016b0aa7d3646f5f51139a12bd0b67874",
-    "sourceHead": "d3b8a96e047b992b0e2e6bec646f266d7417e287",
-    "scopeDiffSha256": "87bc2d495bf178947269bc3270d38fe7329d25e35f8d557eae9e372dc16abb59",
-    "reviewedSourceCommit": "d3b8a96e047b992b0e2e6bec646f266d7417e287",
+    "scopeBase": "6a97ac3159dd1d01d93d88f2ce33ff8ae97e44f3",
+    "sourceHead": "be03179153ecd00aea10c9946a926775c78c35ff",
+    "scopeDiffSha256": "2ca8f748bd8346a5f08e42d2aa1b35554db7071099b229b8e8d17f0583f5f2ae",
+    "reviewedSourceCommit": "be03179153ecd00aea10c9946a926775c78c35ff",
     "checks": [
       "behavior-correctness",
       "core-adapter-boundary",
@@ -19,7 +19,7 @@
       "responsibility-and-size",
       "temporary-markers"
     ],
-    "evidenceSummary": "已复审0.13.0以来行为、core/adapter边界、外部契约、职责规模与临时标记。生产解密与凭据规则不变；共享GCM/凭据长度回归两项通过，Windows测试目标交叉编译通过。用户明确批准仅本次维护以稳定事件映射Patch，ADR完整承接及链接校验通过，版本由helper管理，旧tag和失败证据保留。原生Windows重新执行及本版各平台候选仍由独立构建证明。",
+    "evidenceSummary": "已复核 0.13.1 至源提交的行为、core 与 adapter 边界、对外契约、职责规模及临时标记。用量、配置、配对与换肤继续经过共享服务或 core。核对数据目录、Hook 入口、包内许可及平台最低版本。Windows 源码绑定的试包通过 1327 项 Rust 测试、72 项资源解包一致性核验和原生界面实测。90 项工程测试通过，10 项受宿主条件限制的测试跳过。已披露 macOS 与 Linux 运行验收范围和 GTK 浮窗限制。",
     "reason": null,
     "remainingRisk": null
   }

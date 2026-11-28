@@ -2,6 +2,38 @@
   "schemaVersion": 2,
   "releases": [
     {
+      "releaseDate": "2026-11-28",
+      "version": "v0.14.1",
+      "featureOptimizations": [
+        {
+          "zh-CN": "桌面应用迁移至 Native Shell（NSH）0.7.2，重建用量看板、AI 监控、应用换肤、终端设备、设置和桌宠。继续使用原有数据目录与配对协议。",
+          "en-US": "Migrate the desktop app to Native Shell (NSH) 0.7.2 with rebuilt usage, AI monitoring, skins, devices, settings, and desktop pet interfaces. The app continues to use the existing data locations and pairing protocol."
+        },
+        {
+          "zh-CN": "macOS 需要 14 或更新版本，Linux 需要 GTK 4.14 或更新版本。Linux 桌宠的窗口位置与层级由桌面环境决定。",
+          "en-US": "macOS requires version 14 or later, and Linux requires GTK 4.14 or later. On Linux, the desktop environment controls the desktop pet window position and stacking."
+        },
+        {
+          "zh-CN": "Windows 通知使用系统提交回执。回执不明时，可在设置中确认后手动重试。",
+          "en-US": "Windows notifications use the system submission receipt. If the outcome is unknown, you can confirm a manual retry in settings."
+        }
+      ],
+      "bugFixes": [
+        {
+          "zh-CN": "修复启动清理与应用退出同时发生时，后台仍请求已关闭的设置服务的问题。",
+          "en-US": "Fix a shutdown race where startup cleanup could request a settings snapshot after the settings service had closed."
+        },
+        {
+          "zh-CN": "切换页面后保留数据源扫描操作的进度与反馈。隐藏页面的控件不再出现在辅助功能树中。",
+          "en-US": "Keep source scan progress and feedback when changing pages. Hidden page controls are removed from the accessibility tree."
+        },
+        {
+          "zh-CN": "修复深色界面的侧栏图标对比度，让图库筛选和宿主进程标签随界面语言更新。",
+          "en-US": "Restore sidebar icon contrast in dark mode and update gallery filters and host process labels when the interface language changes."
+        }
+      ]
+    },
+    {
       "releaseDate": "2026-11-05",
       "version": "v0.13.1",
       "featureOptimizations": [],
@@ -163,34 +195,6 @@
         }
       ],
       "bugFixes": []
-    },
-    {
-      "releaseDate": "2026-10-22",
-      "version": "v0.9.0",
-      "featureOptimizations": [
-        {
-          "zh-CN": "设备在线状态使用绿色胶囊；iPhone 卡片增加 Watch 小图和独立在线状态，并优化设备图片资源。",
-          "en-US": "Add green device status badges, a Watch illustration with independent status inside iPhone cards, and optimized device artwork."
-        },
-        {
-          "zh-CN": "终端完整快照与小组件摘要同步桌面 Agent 启用名单，提供商额度随设置筛选。",
-          "en-US": "Sync enabled Agents to terminal snapshots and widget summaries, and filter provider quotas using desktop settings."
-        },
-        {
-          "zh-CN": "新增真实界面展示、分步使用教程与架构说明，并对齐项目文档和源码注释。",
-          "en-US": "Add real interface screenshots, step-by-step usage instructions, and architecture documentation, and align project docs and source comments."
-        }
-      ],
-      "bugFixes": [
-        {
-          "zh-CN": "修复 Cursor 今日空响应处理，统一日期筛选，并按已保存的扫描间隔自动更新账户数据。",
-          "en-US": "Fix Cursor empty-day responses, unify date filters, and refresh account data using the saved scan interval."
-        },
-        {
-          "zh-CN": "Cursor账户用量表格文字统一左对齐，并清理概览顶部重复统计与说明。",
-          "en-US": "Left-align the Cursor account usage tables and remove duplicate statistics and explanatory text above the overview."
-        }
-      ]
     }
   ]
 }
