@@ -1,0 +1,4 @@
+interface:
+  display_name: "NSH 初始化测试"
+  short_description: "按已选平台验证 NSH Mixed 工程，并在目标宿主观察真实行为。"
+  default_prompt: "使用 $desktop-test-nsh-initialization-e2e 完成本次已批准的 NSH 工程任务。"

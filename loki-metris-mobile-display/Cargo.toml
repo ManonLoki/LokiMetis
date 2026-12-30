@@ -1,0 +1,72 @@
+[workspace]
+members = ["crates/widget-core"]
+resolver = "3"
+
+[workspace.metadata.bifang-harness]
+project-id = "loki_metris_mobile_display"
+interfaces = ["nsh"]
+nsh-targets = ["desktop", "mobile"]
+target-platforms = ["macos", "windows", "linux", "android", "ios"]
+version-mirrors = ["nsh.json", "signing/apple/identity.json"]
+
+[workspace.package]
+version = "1.0.25"
+edition = "2024"
+publish = false
+
+[workspace.dependencies]
+loki_widget_core = { package = "loki_metris_mobile_display_core", path = "crates/widget-core" }
+nsh-core = { version = "=0.11.1", features = ["animation-gif"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# 配对、会话与小组件请求共用同一版协议实现。
+loki_metris_pairing = { path = "../framework/loki_metris_pairing" }
+base64 = "0.23.1"
+uuid = { version = "1.28.0", features = ["v4"] }
+icu_normalizer = "=2.4.0"
+mdns-sd = { version = "0.21.6", default-features = false }
+chacha20poly1305 = { version = "0.11.0", default-features = false, features = ["alloc"] }
+jni = "0.21.1"
+objc2 = "0.6.5"
+objc2-foundation = { version = "0.3.2", default-features = false, features = ["std", "NSArray", "NSData", "NSDictionary", "NSError", "NSObject", "NSString", "NSURL", "NSValue", "NSNotification", "NSSet", "NSEnumerator"] }
+block2 = { version = "0.6.2", default-features = false, features = ["alloc"] }
+dispatch2 = "0.3.1"
+objc2-ui-kit = { version = "0.3.2", default-features = false, features = ["std", "UIApplication", "UIResponder"] }
+
+[package]
+name = "loki_metris_mobile_display_nsh"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+autoexamples = false
+
+[lib]
+crate-type = ["rlib"]
+
+[[example]]
+name = "protocol_host"
+path = "src/tests/fixtures/protocol_host.rs"
+
+[dependencies]
+loki_widget_core.workspace = true
+nsh-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+loki_metris_pairing.workspace = true
+base64.workspace = true
+uuid.workspace = true
+
+# iOS 使用系统 Bonjour。
+[target.'cfg(not(target_os = "ios"))'.dependencies]
+mdns-sd.workspace = true
+
+[target.'cfg(target_os = "android")'.dependencies]
+chacha20poly1305.workspace = true
+jni.workspace = true
+
+[target.'cfg(target_os = "ios")'.dependencies]
+objc2.workspace = true
+objc2-foundation.workspace = true
+block2.workspace = true
+dispatch2.workspace = true
+objc2-ui-kit.workspace = true

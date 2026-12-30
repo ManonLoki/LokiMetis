@@ -1,0 +1,4 @@
+interface:
+  display_name: "NSH 跨平台适配器"
+  short_description: "按已确认目标创建 NSH Mixed TSX 界面、Rust native module 与桌面原生宿主。"
+  default_prompt: "使用 $desktop-add-nsh-adapter 完成本次已批准的 NSH 工程任务。"

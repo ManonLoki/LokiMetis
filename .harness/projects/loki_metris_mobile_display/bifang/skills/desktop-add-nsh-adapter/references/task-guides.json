@@ -1,0 +1,30 @@
+[
+  {
+    "file": "references/tsx-and-nshm.md",
+    "triggers": ["TSX", "NSHM", "nsh:add", "nsh add", "nsh:update", "nsh:remove", "nsh update", "nsh remove", "NSHM 空模块", "空模块接入", "未使用依赖", "空模块接入时未使用依赖的警告", "cargo::unused_dependencies", "cargo::unused_workspace_dependencies", "unused dependency", "unused workspace dependency", "NSHM 更新", "NSHM 移除", "NSHM 依赖清理", "NSHM 依赖同步", "NSHM 更新与移除", "模块移除时的依赖清理", "Cargo 工作区依赖同步", "Cargo 工作区依赖登记", "nsh.lock", "nsh compat", "native_module", "原生模块", "原生桥接", "请求编排", "事件订阅", "跨桥调用"]
+  },
+  {
+    "file": "references/runtime-and-capabilities.md",
+    "triggers": ["NSH 0.11", "NSH 0.11.1", "NSH0.11", "升级 NSH", "升级NSH", "NSH 升级", "NSH升级", "NSH 框架升级", "NSH框架升级", "NSH 运行时升级", "NSH 从零验证", "NSH 本地回归", "NSH 提交前检查", "NSH 回归耗时", "NSH 文档提交", "NSH 从零回归", "NSH从零验证", "NSH CLI 回归", "NSH 回归", "补丁包未选用", "补丁警告", "patch was not used", "was not used in the crate graph", "NSH crates.io", "NSH运行时升级", "nsh upgrade", "NSH 工具链", "NSH工具链", "nsh vendor", "linkedSignal", "异步 computed"]
+  },
+  {
+    "file": "references/platform-capabilities.md",
+    "triggers": ["MediaSession", "UrlScheme"]
+  },
+  {
+    "file": "references/testing.md",
+    "triggers": ["nsh test --changed", "nsh-unknown-key", "nsh-invalid-value"]
+  },
+  {
+    "file": "references/nsh-gui.md",
+    "triggers": ["ComboboxRef", "SliderRef", "sharedElement", "sharedBounds", "dragValue", "onGestureCancel", "共享元素转场", "FileDialog", "文件对话框", "ShortcutInput", "AlertDialog", "RichEditor", "DataTable", "sharedScope", "sharedResize", "onColumnMove"]
+  },
+  {
+    "file": "references/async-consistency.md",
+    "triggers": ["T01", "请求去重", "异步任务与数据一致性", "异步刷新", "异步请求", "旧请求", "旧数据又回来了", "请求乱序", "过期响应", "重复请求", "隐藏窗口", "后台刷新", "恢复刷新", "请求竞态"]
+  },
+  {
+    "file": "references/host-performance.md",
+    "triggers": ["T02", "大数据量", "性能优化", "数据处理与资源效率", "大量数据", "内存上涨", "内存占用", "资源效率", "重复聚合", "取消计算", "长列表性能"]
+  }
+]

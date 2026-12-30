@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "name": "loki-metris-mobile-display",
+  "projects": [
+    {
+      "id": "loki_metris_mobile_display",
+      "directory": "loki-metris-mobile-display",
+      "name": "诡秘神谕",
+      "purpose": "在桌面、手机和平板展示局域网电脑的用量、额度和 Agent 活动，支持系统小组件及 Apple Watch",
+      "technologies": [
+        "NSH",
+        "TSX",
+        "Rust",
+        "Swift",
+        "Java"
+      ],
+      "targetPlatforms": [
+        "macos",
+        "windows",
+        "linux",
+        "android",
+        "ios"
+      ],
+      "development": [
+        {
+          "id": "nsh-desktop",
+          "cwd": ".",
+          "command": "pnpm",
+          "args": [
+            "run",
+            "dev:desktop"
+          ],
+          "default": true,
+          "forwardArgs": true,
+          "debugEnv": {
+            "RUST_BACKTRACE": "1"
+          }
+        },
+        {
+          "id": "nsh-android",
+          "cwd": ".",
+          "command": "pnpm",
+          "args": [
+            "run",
+            "dev:android"
+          ],
+          "default": false,
+          "forwardArgs": true,
+          "debugEnv": {
+            "RUST_BACKTRACE": "1"
+          }
+        },
+        {
+          "id": "nsh-ios",
+          "cwd": ".",
+          "command": "pnpm",
+          "args": [
+            "run",
+            "dev:ios"
+          ],
+          "default": false,
+          "forwardArgs": true,
+          "debugEnv": {
+            "RUST_BACKTRACE": "1"
+          }
+        }
+      ],
+      "stateDirectory": ".harness/projects/loki_metris_mobile_display"
+    },
+    {
+      "id": "loki_metris_desktop",
+      "directory": "loki-metris-desktop",
+      "name": "诡秘神谕桌面端",
+      "purpose": "统计本机 AI 编程用量和额度，管理 Hooks、桌宠和皮肤，向已配对的展示端同步快照",
+      "technologies": [
+        "Rust",
+        "NSH",
+        "SeaORM",
+        "SQLite",
+        "Node.js"
+      ],
+      "targetPlatforms": [
+        "macos",
+        "windows",
+        "linux"
+      ],
+      "development": [
+        {
+          "id": "nsh-desktop",
+          "cwd": ".",
+          "command": "pnpm",
+          "args": [
+            "run",
+            "dev"
+          ],
+          "default": true,
+          "forwardArgs": true,
+          "debugEnv": {
+            "RUST_BACKTRACE": "1"
+          }
+        }
+      ],
+      "stateDirectory": ".harness/projects/loki_metris_desktop"
+    }
+  ],
+  "framework": "framework",
+  "nameZh": "诡秘神谕",
+  "nameEn": "LokiMetris",
+  "repository": "monorepo"
+}

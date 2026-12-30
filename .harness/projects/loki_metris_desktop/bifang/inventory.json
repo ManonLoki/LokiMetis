@@ -1,0 +1,532 @@
+{
+  "schemaVersion": 1,
+  "selection": {
+    "schemaVersion": 1,
+    "selected": [
+      "workflow.workspace",
+      "workflow.stages",
+      "git.release",
+      "rust.core",
+      "rust.dependency-review",
+      "rust.best-practices",
+      "workflow.records",
+      "qa.verify",
+      "nsh.rust-core"
+    ]
+  },
+  "active": [
+    "git.commits",
+    "workflow.forms",
+    "workflow.stages",
+    "version.project",
+    "rust.best-practices",
+    "rust.core",
+    "nsh.rust-core",
+    "rust.dependency-review",
+    "workflow.records",
+    "workflow.workspace",
+    "qa.verify",
+    "git.cleanup",
+    "git.release"
+  ],
+  "packSources": [
+    {
+      "id": "git",
+      "url": "https://github.com/BFTools3666/bifang-skills-for-git",
+      "branch": "main",
+      "commit": "43b668f770a5e7fae16743e81896f906d4405b12"
+    },
+    {
+      "id": "nsh",
+      "url": "https://github.com/BFTools3666/bifang-skills-for-nsh",
+      "branch": "main",
+      "commit": "1c4024645f3942d98bb15a7d6f2e23cc087dc9da"
+    },
+    {
+      "id": "qa",
+      "url": "https://github.com/BFTools3666/bifang-skills-for-qa",
+      "branch": "main",
+      "commit": "520ea2bb08bc32ab6f6832e0f3a20e251121171d"
+    },
+    {
+      "id": "rust",
+      "url": "https://github.com/BFTools3666/bifang-skills-for-rust",
+      "branch": "main",
+      "commit": "edec69fad3a4f062e558e829343e831918328c91"
+    },
+    {
+      "id": "version",
+      "url": "https://github.com/BFTools3666/bifang-skills-for-version",
+      "branch": "main",
+      "commit": "0906809480ef860408ddad3d6fce482e8c9618ca"
+    }
+  ],
+  "files": [
+    {
+      "path": "SKILLS.md",
+      "sha256": "a686dc5f22bf33a0bd87e9af3fbae0c252ce8ec32259e2bd0754984d77fb8b35",
+      "executable": false
+    },
+    {
+      "path": "WORKFLOWS.md",
+      "sha256": "884e9e6b63df35af8a811cdb2ae593dfdc424db5750851a2b96ab5b6998a5cfd",
+      "executable": false
+    },
+    {
+      "path": "capabilities.json",
+      "sha256": "cc48f4fc2c1b5eaf11fbe7e5cc94a4d821a57d42978f526338dea17170b6a6c5",
+      "executable": false
+    },
+    {
+      "path": "lifecycle-io.mjs",
+      "sha256": "8692c8fc88123a10f7143f9b287fe141865eb9b1fb810d94281e20d7de92fc69",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-git-cleanup/SKILL.md",
+      "sha256": "e1ea24318ae78ea7a3149c005ef7327d2cc165693cc0b19eaa53ac8c637dad28",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-git-cleanup/scripts/cleanup.mjs",
+      "sha256": "5d26149411a4f15b996508bd17d8a7a2314973d853fd73c74f71054e82c7fbb5",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-git-release/SKILL.md",
+      "sha256": "1bc29ded4fd3f8594129950ec14c671b85e9be1af298918f8ed83a115f489707",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-git-release/scripts/branches.mjs",
+      "sha256": "1ab6f29260318506267e6a7ec57a192786afcdae080fe272cd504e6106e4204e",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-git-release/scripts/gitea-pr.mjs",
+      "sha256": "27d7aa87db3df7304f05f6efdc5dbc860adb7cfd170ace94c0d152e71afa5ee1",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-git-release/scripts/pull-request-policy.mjs",
+      "sha256": "2316a2f6a55424bab617783986bb2303c795f7f79f313a4eea34765446f24c03",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-git-release/scripts/repository.mjs",
+      "sha256": "d1090b1cdbbba4b6339f7dedb593d0ae492cedbcc399cac4a5cda4c98ba09f1d",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-nsh-rust-core/SKILL.md",
+      "sha256": "94593a534ad3772843b5b0fbe76efd1ff7506b1bc05433a06c8065490a9ff319",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-qa/SKILL.md",
+      "sha256": "7eb6056398e26fd08448c33b1b724a1f326fa2458f6c251b4f1eb6c171e7e5dc",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-qa/agents/openai.yaml",
+      "sha256": "ea0fdcae8b9e2eb29b253de2dad67b0847f6ac59511dd9a2def79996b253717a",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-qa/references/app-update-check.md",
+      "sha256": "b8b78c2bbe1e815dcbf15c95330c879a49d1d66ed0d5eaf8186687523dc91bd3",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-qa/references/async-consistency.md",
+      "sha256": "b6c9a0a01f26e686188cc33dded5f228ce11eedfe284ec84ea557539e02ecdc6",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-qa/references/database-migration-check.md",
+      "sha256": "0e86beec1db786f91d436f5dbd361195732605a85cebc589ae2a91eca454d741",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-qa/references/database-type-consistency.md",
+      "sha256": "699c9833ac88af9fd72e0cc3a91bc37239ff65a9e358d763b64110345a69e0a0",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-qa/references/file-recovery.md",
+      "sha256": "348a81272a1aaf08f3ecc851cbd9666e59dcc04cba3dd23423400de10582d13d",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-qa/references/framework-patches.md",
+      "sha256": "65d4c7e673ce4ae29d17047697010e3887cef84bcf196bd228ce2b4280363abe",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-qa/references/input.md",
+      "sha256": "a96e0bc09b10705cd06b4e28c0df817fec0604a2ecabacdc5aa79b8a51a18fa5",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-qa/references/interaction-continuity.md",
+      "sha256": "b71048936789478027352d4cbf0527d55e0a12d4e89ff4ef68ea9edbfa0976f4",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-qa/references/journeys.md",
+      "sha256": "93669638d746433c0ff536e7d1ca3ed0eed8a366ac7613c13fcc98199b16bf17",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-qa/references/performance-and-resources.md",
+      "sha256": "45ce56f8775fde3343d2d2acedb7af4fd5839cf4643e4a97c55fc87d73203d8e",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-qa/references/task-guides.json",
+      "sha256": "fffea0190c475c6c7e1d808e394c54ddb1adf2b98d37bf7e47836b0cc4994488",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-qa/references/text-rendering.md",
+      "sha256": "0609ab5fca7a8f6fd2ca7ddf2bdc6500e9893808439d46b7269031b923e6d8da",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-qa/references/visual-quality.md",
+      "sha256": "666754882fae960258ed1c13e9bb6fffd9750b5b7e08e283023c6c5744765da7",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-qa/scripts/acceptance.mjs",
+      "sha256": "1346919dea169c16660a2393e984ff61930feea8d2815645fdf34738b3f98201",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-qa/scripts/app-update.mjs",
+      "sha256": "241cbaa8d3d70f219fa88ab559613606a7312e9dcb75882b37dfd6f48d27fc52",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-qa/scripts/database-migration.mjs",
+      "sha256": "73f06d45cb99809f6178080aab74f04cf1e2635ed2dd0715bff5a4c78b537008",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-qa/scripts/discover.mjs",
+      "sha256": "ad9d5a922f4b0ea3485ddc7856088e0c4d5d156b54ce08130ecfa7baa9199438",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-qa/scripts/evaluate.mjs",
+      "sha256": "bda7fc9cff64591c2f0b084c9f2a2cfae762b7cf72b714b01218a17f491a3bac",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-qa/scripts/evidence.mjs",
+      "sha256": "ae3cd9a76437ecb3216c146d4a76a3cff4bd14312e9a82056482b90809713bee",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-qa/scripts/files.mjs",
+      "sha256": "e672de29234605d4cab73a79ff736fbf9b80d89ac3cf9c6a61544f7ce7dec353",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-qa/scripts/observations.mjs",
+      "sha256": "150cdc8d696f80e49a1bc3ea2b52b7438d62331b6539f7d99fa765d766efe90d",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-qa/scripts/qa.mjs",
+      "sha256": "e2e1477496ff92f13c8a09a2fc6977be3587d29cb9c06ccbe974d39563ec5071",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-qa/scripts/quality-cases.mjs",
+      "sha256": "80d49ae7afd436e98bad62a2df029e3340cd8ab57b7ae96b5106c77b17eeaa3b",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-qa/scripts/report.mjs",
+      "sha256": "bd3237c3b65ea7434401a0477f36d2c2c9a569c63566d0411120a6a88bf5c14c",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-qa/scripts/rule-source.mjs",
+      "sha256": "1f5691da7cf05a1ed9a9475eadb1c62869128f0b6f8196a99985cd4540151f33",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-role-designer/SKILL.md",
+      "sha256": "f80e75cb9788e0fe6bbf82bc20b2a815a96d69a48ab0031c6292a6317f314f22",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-role-designer/references/frontend-design-direction/LICENSE",
+      "sha256": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-role-designer/references/frontend-design-direction/README.md",
+      "sha256": "e09a22f3b33593211f00f4ff12436d68d854fc5f29a72d69d47f37e042923281",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-role-designer/references/frontend-design-direction/SKILL.md",
+      "sha256": "71a40f7bc4a28da01b54527fe5590f6055c93adc630e6ceee8c892b35c980893",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-role-designer/references/frontend-design-direction/package.json",
+      "sha256": "a51bff776fdd53226e2e67d8f654d17dadfe3decc8bf8bf869cba3aff9813826",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-role-designer/references/frontend-design-direction/scripts/check-evidence.js",
+      "sha256": "f1cefbb0c2e15ea42b82f1b11d063c54cf949acc12b5574046025c62549b6db6",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-role-developer/SKILL.md",
+      "sha256": "33a037d73b7f72419e3d052754cbbe5ca1d3c01a420da9af9bd14545b3ca8548",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-role-developer/references/ponytail/LICENSE",
+      "sha256": "fb1bc6909ac3ef82d5c22106e32ef682b0cff66788fa915fb9b53b15c9d2f3ab",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-role-developer/references/ponytail/README.md",
+      "sha256": "9ac2a8729ef44a404f81fde3ca964b84b54980692e7191aadfd4e7e2de119895",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-role-developer/references/ponytail/ponytail-audit/SKILL.md",
+      "sha256": "2b3223a02c386d1263e1b08343cb8eb3a53e444cdafb1d79e26c8ec2a8fcad28",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-role-developer/references/ponytail/ponytail-review/SKILL.md",
+      "sha256": "33fe4ebe22a460924e5d4a261e223df22e409cc94ab76182bee9fb91a3ef022e",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-role-developer/references/ponytail/ponytail/SKILL.md",
+      "sha256": "9badd22a32e19cb884e46dfa8d3aae82bb81dfa5484105b8b4f0262df823a509",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-role-operations/SKILL.md",
+      "sha256": "d671845605b4dc16d2958c43e81c99851d53b38fbf0dca4e5bcbec558f3d7316",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-role-product-manager/SKILL.md",
+      "sha256": "fb89a53df88833ac87a8032ab48b7624a98767fc7b75c6d4dbdba8f1ab503c9a",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-role-project-manager/SKILL.md",
+      "sha256": "3a26a22b566ae6d1563251ac1f80a3cfc729b21bba3a8bff94791201563d9e0b",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-role-tester/SKILL.md",
+      "sha256": "7abda65d2c0bba35bb865bb23279e33df8808f65052963e67b364f775fbba707",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-rust-best-practices/SKILL.md",
+      "sha256": "e5d4c5a55736d9407cac3a7ee8f32a1c8b1e475f50e93f7afc31f9aab7ab6d25",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-rust-best-practices/references/agent-rules.json",
+      "sha256": "55f2619a13f1251b7e44b12ce20993306a94f9a6e19d452902ce9b92a90bbda8",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-rust-best-practices/references/agents-database-tls.md",
+      "sha256": "43dd78b0562761037f198a46672e63ba25bee926ea14e4c731529b01014abb36",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-rust-best-practices/references/agents-deslop-please.md",
+      "sha256": "e5b3f5e4847ed8a4814ca99ce1e4ff86b2f3e504ce4ec38059682575c4ae0809",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-rust-best-practices/references/agents-rust-commit.md",
+      "sha256": "ad6517231303c43cc4f5fc8aca54fa763bcbc4690cedb2c06719b086ab983a00",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-rust-best-practices/references/async-cancellation.md",
+      "sha256": "60d8f4b1c48a177ebc06ecb99f11db8f2cdea92c55168617ba66b21923124c37",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-rust-best-practices/references/bounded-processing.md",
+      "sha256": "5394ff862774cbeb9d25214bae6096059787a3a940a70e89b7c8db3b84cacfa3",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-rust-best-practices/references/examples/bounded_sum.rs",
+      "sha256": "ceaa7c6d3d7b1bfdd07106117db766bfe94f5099762d020883007ca2fd2bbc38",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-rust-best-practices/references/examples/fit_text.rs",
+      "sha256": "029a55d7af81f726c073111e93084631d98393c710b4f1bea23e76a3aac6a79b",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-rust-best-practices/references/task-guides.json",
+      "sha256": "74203efc358b77909ed5421b89696f81b648b52f3228f574b81782763a2bb4d4",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-rust-best-practices/references/text-rendering.md",
+      "sha256": "d80ac3f36b7074cc89e2b691f787390268d030222d7f58b2e6b545ca64e45fa4",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-rust-core/SKILL.md",
+      "sha256": "8918df923e32bb94eef32f5ec6b7ec3f1cca176248c4f230f0ecf31fd6db3d4c",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-rust-core/scripts/cargo_device_config.mjs",
+      "sha256": "1b16724d0fb3ad841b10682356a132e44d1b134674db83c4d5b886792562327f",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-rust-core/scripts/workspace-dependencies.mjs",
+      "sha256": "39a104e40bb042475e028e25623f9bd6be8f43fa2072729b8c17d9dfcf700253",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-rust-dependency-review/SKILL.md",
+      "sha256": "b4935d54ab721d947d09f983c345f7509b8ecb7405442876bb79d4161771473d",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-rust-dependency-review/references/compatibility-feedback.md",
+      "sha256": "3c8d221bb03aa35f07205ca1074bbced6be1142c1bf6ab5f7f645cc600e36143",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-rust-dependency-review/references/registry-candidates.json",
+      "sha256": "4fdb310893c504b88f3bd600ba69c97c61842fd03b67c2c25ab07bb7611bd407",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-rust-dependency-review/references/task-guides.json",
+      "sha256": "c60a434ed6311d08578c620341d0d294f3df0f25156b8b0d87d2ffe95fd5960b",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-rust-dependency-review/references/technology-standards.md",
+      "sha256": "7a66713930b5b1a7d7bf587f8e0d841d5dcf1045534ab0c70629968455d6ccd7",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-rust-dependency-review/scripts/project_lock_policy.mjs",
+      "sha256": "b44d874dc5d9d0a37d830fd9089f14b8d5b08a8c3d9778f1061f0e57aa0ad410",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-workflow-forms/SKILL.md",
+      "sha256": "3b24ff87dde5adae714a089d50c30324cea237bbcb5bfbbbc1dc25db9dfb49a4",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-workflow-records/SKILL.md",
+      "sha256": "befeb3a72755c7d7827b71001f82ab8cc0d014d708b17124d99855c46d06b223",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-workflow-stages/SKILL.md",
+      "sha256": "47531ec60965daed29aa114f1da5e433e8304427c8dec76aa9804c7d08239aac",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-workflow-stages/references/app-update-check.md",
+      "sha256": "75f79db4ad5e1647a5b3c00c0d4953a7ba1bb41bbcbe683b3dcd25d7abb8af45",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-workflow-stages/references/database-migration-check.md",
+      "sha256": "a10d9188152d85c80fa2e2c51de22f00aa3aa7c04a5ced9f80d1ec013ea88f52",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-workflow-stages/references/framework-patches.md",
+      "sha256": "3669d4d177319ceb57dedf9c90e2df5265f8efd3f6ee955f45854deb98999b48",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-workflow-stages/references/task-guides.json",
+      "sha256": "853a0e2d04dd18bb187c179a87ebbb847d763c232a196c72fdfcfd9458f1f832",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-workflow-version/SKILL.md",
+      "sha256": "37775ef11eaa17e9c36abe50c8b5ea0a49707caae0eb0b0a4f0008179e9f159d",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-workflow-version/scripts/json-version.mjs",
+      "sha256": "b6703c31dce0b56d63599ddc153bc8f0981135b27b80eb83a9f9153067852c86",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-workflow-version/scripts/project-version.mjs",
+      "sha256": "7b412c78670441acbc3c878815257fe132c0f03b8b777c1638c11af426eec6e4",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-workflow-version/scripts/release-history.mjs",
+      "sha256": "2d4ca1d3db0d5ed3c17cc77073195eb7b9e132e27e7665e31f921cf6abe94937",
+      "executable": false
+    },
+    {
+      "path": "skills/bifang-workflow-workspace/SKILL.md",
+      "sha256": "2c46d89339d66039fab6e9519313b2d41deece7f69752d2e34b08ce12fc5c53a",
+      "executable": false
+    },
+    {
+      "path": "skills/desktop-configure-git-commits/SKILL.md",
+      "sha256": "cb4af21c7bf68f942854a43917f086ebc5c8997cd9694586bb67ff76f9a8ee81",
+      "executable": false
+    },
+    {
+      "path": "skills/desktop-configure-git-commits/agents/openai.yaml",
+      "sha256": "eda02691e0d9d8afc1de6a22fa00743c88e5acc7b2eb0cf8fef87ff5499a8334",
+      "executable": false
+    },
+    {
+      "path": "skills/desktop-configure-git-commits/assets/commit-template.txt",
+      "sha256": "ff8ef74a9cb8634714d95c441301c47a024907b9a96a2c68e3fa0c346b8a2068",
+      "executable": false
+    },
+    {
+      "path": "skills/desktop-configure-git-commits/references/commit-convention.md",
+      "sha256": "0d7e9e21058918443bd6a7ccffb4e3f428654494b6e65072f302fe1a05d6cb68",
+      "executable": false
+    },
+    {
+      "path": "skills/desktop-configure-git-commits/scripts/configure_git_commit.mjs",
+      "sha256": "411d66710685fc64b800dc2ca80a64c9cb31d4526c80b30d8367eb4e1daa4847",
+      "executable": false
+    },
+    {
+      "path": "stage-runner.mjs",
+      "sha256": "f5f311cddeb01f1d6fa68f4adeb028b8dc2dad254a538a9536f3065ab86ca38b",
+      "executable": false
+    }
+  ],
+  "sha256": "1bb33385f01540a796afa5068378a81daeb9e494ea6b88a266d6c97280ffb339"
+}

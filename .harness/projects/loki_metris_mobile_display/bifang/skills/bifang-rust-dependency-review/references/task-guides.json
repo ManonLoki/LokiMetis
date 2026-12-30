@@ -1,0 +1,3 @@
+[
+  { "file": "references/technology-standards.md", "triggers": ["Rust 技术标准", "Rust 事实标准", "Rust 默认选型", "Jiff", "日期时间", "业务时间", "时区处理", "数据库", "SQLite", "PostgreSQL", "MySQL", "SeaORM", "sea-orm", "SeaQuery", "sea_query", "SQLx", "TLS", "mTLS", "Rustls", "native-tls", "OpenSSL", "HTTPS"] }
+]

@@ -1,0 +1,69 @@
+[workspace]
+resolver = "3"
+members = [
+    "loki_metris_core",
+    "loki_metris_host",
+    "loki_metris_service",
+    "loki_metris_nsh",
+]
+
+[workspace.package]
+version = "0.14.1"
+edition = "2024"
+rust-version = "1.98.1"
+authors = ["ManonLoki"]
+
+[workspace.dependencies]
+base64 = "0.23.1"
+chromiumoxide = "0.9.1"
+futures = "0.3.34"
+zip = { version = "9.0.3", default-features = false, features = ["deflate"] }
+anyhow = "1.0.104"
+uuid = { version = "1.28.0", features = ["v4", "v7"] }
+image = { version = "0.25.10", default-features = false, features = ["jpeg", "png", "gif", "bmp", "webp"] }
+png = "0.18.1"
+encoding_rs = "0.8.42"
+jiff = "0.2.38"
+sea-orm = { version = "2.0.4", default-features = false, features = ["runtime-tokio-rustls", "sqlx-sqlite"] }
+sea-orm-migration = { version = "2.0.4", default-features = false, features = ["runtime-tokio-rustls", "sqlx-sqlite"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+mdns-sd = { version = "0.21.6", default-features = false, features = ["async"] }
+aes = { version = "0.8.4", default-features = false }
+aes-gcm = { version = "0.11.1", default-features = false, features = ["aes", "alloc"] }
+pbkdf2 = { version = "0.13.0", default-features = false, features = ["hmac"] }
+sha1 = { version = "0.11.0", default-features = false }
+loki_metris_pairing = { path = "../framework/loki_metris_pairing" }
+thiserror = "2.0.21"
+toml = "1.1.8"
+tokio = { version = "1.53.3", default-features = false, features = ["fs", "io-util", "macros", "net", "process", "rt", "rt-multi-thread", "sync", "time"] }
+tempfile = "3.27.0"
+same-file = "1.0.6"
+whichdisk = { version = "0.7.0", default-features = false, features = ["list"] }
+objc2-foundation = { version = "0.3.2", default-features = false, features = ["std", "NSDate", "NSMetadata", "NSMetadataAttributes", "NSObject", "NSPathUtilities", "NSPredicate", "NSRunLoop", "NSString", "NSUserDefaults", "NSDictionary", "NSArray", "NSValue", "NSBundle", "NSURL", "NSNotification", "NSOperation", "block2"] }
+windows = { version = "0.62.2", default-features = false, features = ["Foundation", "Storage", "Storage_Search", "Storage_Streams", "Win32_System_Com", "Win32_UI_Shell", "Win32_Foundation", "Win32_Storage_FileSystem", "Win32_NetworkManagement_IpHelper", "Win32_Networking_WinSock", "Win32_Security_Cryptography", "Win32_Security_Cryptography_Catalog", "Win32_Security_Cryptography_Sip", "Win32_Security_WinTrust", "Win32_Storage_Packaging_Appx", "Win32_System_Diagnostics_ToolHelp", "Win32_System_Threading", "Win32_UI_WindowsAndMessaging", "Win32_System_WinRT", "Win32_System_WindowsProgramming"] }
+loki_metris_core = { path = "loki_metris_core" }
+loki_metris_host = { path = "loki_metris_host" }
+loki_metris_service = { path = "loki_metris_service" }
+# 所有原生界面运行时与开发工具保持同一 NSH 稳定版本。
+nsh-core = { version = "=0.11.1", features = ["animation", "svg"] }
+nsh-base = { version = "=0.11.1", default-features = false, features = ["plot"] }
+nsh-engine = { version = "=0.11.1", default-features = false }
+nsh-testing = { version = "=0.11.1", default-features = false }
+nsh-platform-windows = { version = "=0.11.1", default-features = false, features = ["svg", "plot"] }
+nsh-platform-macos = { version = "=0.11.1", default-features = false, features = ["svg", "plot"] }
+nsh-platform-linux = { version = "=0.11.1", default-features = false, features = ["svg", "plot"] }
+nsh-i18n = { version = "=0.11.1", default-features = false, features = ["build"] }
+tracing = { version = "0.1.44", default-features = false, features = ["std"] }
+tracing-subscriber = { version = "0.3.23", default-features = false, features = ["fmt", "registry", "std"] }
+tracing-appender = { version = "0.2.5", default-features = false }
+objc2-app-kit = { version = "0.3.2", default-features = false, features = ["std", "NSWindow", "NSView", "NSScreen", "NSResponder", "NSEvent", "NSWorkspace", "NSRunningApplication", "libc"] }
+objc2 = "0.6.5"
+libc = "0.2.190"
+
+[workspace.metadata.bifang-harness]
+project-id = "loki_metris"
+interfaces = ["nsh"]
+nsh-targets = ["desktop"]
+target-platforms = ["windows", "macos", "linux"]
+version-mirrors = ["nsh.json"]

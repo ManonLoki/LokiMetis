@@ -1,0 +1,20 @@
+[
+  {
+    "file": "agents-deslop-please.md",
+    "satisfiedBy": [
+      "https://github\\.com/deterministic-machines/deslop-please",
+      "(?:\\b(?:run|use)\\s+|(?:运行|执行|使用|用)\\s*)(?:\\[|`)*deslop-please\\b|\\bdeslop-please[ \\t]+--lang[ \\t]+rust\\b",
+      "module-cycle",
+      "tangle",
+      "field-leak",
+      "shallow-module",
+      "\\bdiagram\\b|结构图|模块图|关系图|绘图|画图|用图"
+    ]
+  },
+  {
+    "file": "agents-rust-commit.md"
+  },
+  {
+    "file": "agents-database-tls.md"
+  }
+]

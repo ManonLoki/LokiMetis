@@ -1,0 +1,23 @@
+{
+  "name": "loki-metris-mobile-display",
+  "private": true,
+  "engines": {
+    "node": "^24.22.3 || >=26.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm run dev:desktop",
+    "dev:desktop": "node ../.harness/projects/loki_metris_mobile_display/bifang/skills/desktop-add-nsh-adapter/assets/runtime/check_nsh_toolchain.mjs desktop -- run .",
+    "dev:android": "node ../.harness/projects/loki_metris_mobile_display/bifang/skills/desktop-add-nsh-adapter/assets/runtime/check_nsh_toolchain.mjs -- run . --target android",
+    "dev:ios": "python3 -B tools/build/widget_support.py",
+    "nsh:check": "node ../.harness/projects/loki_metris_mobile_display/bifang/skills/desktop-add-nsh-adapter/assets/runtime/check_nsh_toolchain.mjs -- check .",
+    "nsh:build": "node ../.harness/projects/loki_metris_mobile_display/bifang/skills/desktop-add-nsh-adapter/assets/runtime/check_nsh_toolchain.mjs -- build .",
+    "nsh:test": "node ../.harness/projects/loki_metris_mobile_display/bifang/skills/desktop-add-nsh-adapter/assets/runtime/check_nsh_toolchain.mjs -- test src/tests/desktop/app.test.tsx src/tests/desktop/app-recovery.test.tsx src/tests/desktop/mobile-app.test.tsx src/tests/desktop/image-playback.test.ts",
+    "test": "node ../.harness/stage-runner.mjs .",
+    "package:macos": "node tools/build/package_harness.mjs macos",
+    "package:windows": "node tools/build/package_harness.mjs windows",
+    "package:linux": "node tools/build/package_harness.mjs linux",
+    "package:android": "node tools/build/package_harness.mjs android",
+    "package:ios": "node tools/build/package_harness.mjs ios",
+    "package:ios-simulator": "node tools/build/package_harness.mjs ios-simulator"
+  }
+}

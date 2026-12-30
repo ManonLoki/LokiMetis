@@ -1,0 +1,11 @@
+[
+  {
+    "file": "SKILL.md",
+    "triggers": ["asset:/", "nsh symbolicate"]
+  },
+  {
+    "file": "references/framework-patches.md",
+    "triggers": ["T06", "框架补丁", "补丁失败", "补丁退役", "补丁试应用", "补丁生命周期", "补丁依赖", "补丁升级", "补丁失效", "补丁治理", "补丁管理"],
+    "topics": ["NSH 补丁"]
+  }
+]

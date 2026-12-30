@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "title": "NSH Mixed 目标打包",
+  "targetPrompt": "选择项目已启用的 NSH 打包目标",
+  "targets": [
+    {
+      "value": "macos",
+      "label": "macOS Desktop",
+      "workflow": "ship",
+      "requires": ["nsh.desktop"],
+      "guidance": "默认取得未签名的 .app，不生成更新归档。项目脚本使用 --sign 指定签名身份，--sign - 仅作临时签名。Mac App Store 的 .pkg 由项目打包脚本提供应用签名、描述文件与安装包签名。"
+    },
+    {
+      "value": "windows",
+      "label": "Windows Desktop",
+      "workflow": "ship",
+      "requires": ["nsh.desktop"],
+      "guidance": "在已启用 Windows 的原生宿主收集本次 Windows ZIP。"
+    },
+    {
+      "value": "linux",
+      "label": "Linux Desktop",
+      "workflow": "ship",
+      "requires": ["nsh.desktop"],
+      "guidance": "在已启用 Linux 的原生宿主收集本次 tar.gz。项目打包脚本可选用官方 --format deb 或 --format rpm。"
+    },
+    {
+      "value": "android",
+      "label": "Android",
+      "workflow": "ship",
+      "requires": ["nsh.mobile"],
+      "guidance": "通过 Harness 构建 APK 或 AAB，按渠道确认 minSdk、ABI、原生库解压方式和签名身份。NSH 默认使用调试签名，分发构建使用项目签名入口。核对成品的应用 ID、版本码、ABI 和签名证书。"
+    },
+    {
+      "value": "ios-simulator",
+      "label": "iOS 模拟器",
+      "workflow": "ship",
+      "requires": ["nsh.mobile"],
+      "guidance": "由 Harness 在 macOS 构建模拟器 .app，按本次 E2E 选择记录实际安装与运行证据。"
+    },
+    {
+      "value": "ios",
+      "label": "iOS 设备",
+      "workflow": "ship",
+      "requires": ["nsh.mobile"],
+      "guidance": "在 macOS 选择设备目标，核对 Xcode SDK。需要 IPA 时由项目签名入口提供签名身份和描述文件，再由 Harness 收集最终文件。默认命令产出未签名的设备 .app。"
+    },
+    {
+      "value": "web",
+      "label": "NSH Web",
+      "workflow": "ship",
+      "requires": ["nsh.web"],
+      "guidance": "Harness 收集含 index.html 的完整站点目录，交付前核对目标路由和静态资源加载。"
+    },
+    {
+      "value": "tui",
+      "label": "NSH TUI 运行验证",
+      "workflow": "project",
+      "requires": ["nsh.tui"],
+      "guidance": "该项使用 TUI 运行和测试记录终端交互证据。官方 NSH CLI 提供终端打包，项目交付终端包时使用项目自有入口。"
+    }
+  ],
+  "confirmations": [
+    "核对 NSH CLI 与项目 Cargo pin 匹配，并确认所选目标的 SDK 和签名配置。"
+  ]
+}

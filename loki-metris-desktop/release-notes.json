@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 2,
+  "releases": [
+    {
+      "releaseDate": "2026-11-28",
+      "version": "v0.14.1",
+      "featureOptimizations": [
+        {
+          "zh-CN": "桌面应用迁移至 Native Shell（NSH）0.7.2，重建用量看板、AI 监控、应用换肤、终端设备、设置和桌宠。继续使用原有数据目录与配对协议。",
+          "en-US": "Migrate the desktop app to Native Shell (NSH) 0.7.2 with rebuilt usage, AI monitoring, skins, devices, settings, and desktop pet interfaces. The app continues to use the existing data locations and pairing protocol."
+        },
+        {
+          "zh-CN": "macOS 需要 14 或更新版本，Linux 需要 GTK 4.14 或更新版本。Linux 桌宠的窗口位置与层级由桌面环境决定。",
+          "en-US": "macOS requires version 14 or later, and Linux requires GTK 4.14 or later. On Linux, the desktop environment controls the desktop pet window position and stacking."
+        },
+        {
+          "zh-CN": "Windows 通知使用系统提交回执。回执不明时，可在设置中确认后手动重试。",
+          "en-US": "Windows notifications use the system submission receipt. If the outcome is unknown, you can confirm a manual retry in settings."
+        }
+      ],
+      "bugFixes": [
+        {
+          "zh-CN": "修复启动清理与应用退出同时发生时，后台仍请求已关闭的设置服务的问题。",
+          "en-US": "Fix a shutdown race where startup cleanup could request a settings snapshot after the settings service had closed."
+        },
+        {
+          "zh-CN": "切换页面后保留数据源扫描操作的进度与反馈。隐藏页面的控件不再出现在辅助功能树中。",
+          "en-US": "Keep source scan progress and feedback when changing pages. Hidden page controls are removed from the accessibility tree."
+        },
+        {
+          "zh-CN": "修复深色界面的侧栏图标对比度，让图库筛选和宿主进程标签随界面语言更新。",
+          "en-US": "Restore sidebar icon contrast in dark mode and update gallery filters and host process labels when the interface language changes."
+        }
+      ]
+    }
+  ]
+}

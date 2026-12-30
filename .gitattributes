@@ -1,10 +1,17 @@
-# Harness 的校验器按 LF 比对模板片段，发布脚本也必须以 LF 交付；
-# 固定工作区换行，避免 core.autocrlf 在 Windows 检出时改写文本。
-* text=auto eol=lf
-
-# 二进制资产不做换行转换。
+# 桌面端保留 LF 文本换行。
+/loki-metris-desktop/** text=auto eol=lf
 *.png binary
 *.jpg binary
 *.jpeg binary
-# Archify 封存 HTML 保留生成器原字节，尾空白由制品摘要覆盖。
-.archify/architecture-desktop-20261022-144530/desktop.html whitespace=-blank-at-eol
+
+# 受管文件按原始字节校验。
+/.harness/** -text
+/tools/desktop/assets/nsis/** -text
+/tools/desktop/linux-nsh-dependencies.sh text eol=lf
+/*/.harness/bifang/** -text
+/.harness/projects/*/bifang/** -text
+/*/.harness/release-context.json -text
+/.harness/projects/*/release-context.json -text
+/*/release-notes.json -text
+/*/docs/releases/*.md -text
+/framework/** -text

@@ -1,0 +1,45 @@
+[package]
+name = "loki_metris_nsh"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+
+# 已安装的 Hooks 中继与登录项按二进制名称启动。
+[[bin]]
+name = "loki_metris_gui"
+path = "src/main.rs"
+
+[dependencies]
+futures.workspace = true
+anyhow.workspace = true
+image.workspace = true
+png.workspace = true
+jiff.workspace = true
+tokio.workspace = true
+tempfile.workspace = true
+loki_metris_core.workspace = true
+loki_metris_service.workspace = true
+nsh-core.workspace = true
+nsh-base.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+tracing-appender.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+nsh-platform-windows.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+nsh-platform-linux.workspace = true
+
+[target.'cfg(target_os = "macos")'.dependencies]
+nsh-platform-macos.workspace = true
+
+[build-dependencies]
+nsh-i18n.workspace = true
+
+[dev-dependencies]
+loki_metris_core = { workspace = true, features = ["test-support"] }
+loki_metris_service = { workspace = true, features = ["test-support"] }
+nsh-engine.workspace = true
+nsh-testing.workspace = true

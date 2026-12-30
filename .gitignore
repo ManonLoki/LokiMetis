@@ -1,36 +1,44 @@
-# Rust 构建输出
-/target/
-**/target/
-
-# 本地解析生成的依赖锁文件
-Cargo.lock
-pnpm-lock.yaml
-pnpm-package.lock
-
-# Node.js 与前端生成物
-/node_modules/
-**/node_modules/
-/dist/
-**/dist/
-/coverage/
-**/coverage/
-/.vite/
-**/.vite/
-/.nsh/
-**/.nsh/
-
-# 当前构建结果。候选构建前由原生打包工具原子刷新。
+/.harness/workspace-add.lock/
+/.harness/.bifang-project-*/
 /release/
-# 原子刷新或候选提交被中断时可能遗留的同根 staging
-/.release-clean.*
+/target/
+/Cargo.lock
+/framework/**/Cargo.lock
 
-# 本地环境变量；允许提交公开示例
-.env
-.env.*
-!.env.example
-
-# 编辑器、系统与临时文件
+# 本地工具、环境与构建缓存
+.deja/
 .DS_Store
 Thumbs.db
 *.swp
 *.tmp
+.env
+.env.*
+!.env.example
+node_modules/
+.nsh/
+target/
+dist/
+coverage/
+.vite/
+__pycache__/
+*.py[cod]
+
+# 桌面端忽略本地解析的锁文件，展示端保留 Cargo.lock。
+/loki-metris-desktop/**/Cargo.lock
+/loki-metris-desktop/**/pnpm-lock.yaml
+/loki-metris-desktop/**/pnpm-package.lock
+/loki-metris-desktop/release/
+/loki-metris-desktop/.release-clean.*
+
+# 展示端平台工程、签名凭据和输出
+/loki-metris-mobile-display/**/build/
+!/loki-metris-mobile-display/tools/build/
+.build/
+.gradle/
+.kotlin/
+xcuserdata/
+local.properties
+/loki-metris-mobile-display/signing/android/*.keystore
+/loki-metris-mobile-display/signing/android/*.jks
+/loki-metris-mobile-display/signing/android/signing.properties
+/loki-metris-mobile-display/output/

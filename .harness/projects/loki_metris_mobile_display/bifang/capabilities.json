@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "selected": [
+    "git.release",
+    "workflow.workspace",
+    "workflow.stages",
+    "rust.best-practices",
+    "workflow.records",
+    "qa.verify",
+    "nsh.desktop",
+    "nsh.mobile",
+    "nsh.verify"
+  ]
+}

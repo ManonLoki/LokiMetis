@@ -1,0 +1,407 @@
+{
+  "schemaVersion": 1,
+  "checkedOn": "2026-12-23",
+  "scope": "Stable dependency candidates shared by Bifang Rust projects. The catalog itself enables no dependency.",
+  "constraints": {
+    "rustMsrv": "1.100.0"
+  },
+  "verificationBoundary": "Registry metadata and local dependency-admission tests do not establish all target-platform or final-artifact compatibility. Real downstream projects must retain their own verification.",
+  "crates": {
+    "anyhow": {
+      "version": "1.0.105",
+      "latestStable": "1.0.105",
+      "declaredRustVersion": "1.68",
+      "source": "https://crates.io/api/v1/crates/anyhow/1.0.105"
+    },
+    "argon2": {
+      "version": "0.6.0",
+      "latestStable": "0.6.0",
+      "declaredRustVersion": "1.85",
+      "source": "https://crates.io/api/v1/crates/argon2/0.6.0"
+    },
+    "assert_cmd": {
+      "version": "2.2.2",
+      "latestStable": "2.2.2",
+      "declaredRustVersion": "1.85",
+      "source": "https://crates.io/api/v1/crates/assert_cmd/2.2.2"
+    },
+    "async-graphql": {
+      "version": "7.2.1",
+      "latestStable": "7.2.1",
+      "declaredRustVersion": "1.89.0",
+      "source": "https://crates.io/api/v1/crates/async-graphql/7.2.1"
+    },
+    "async-graphql-axum": {
+      "version": "7.2.1",
+      "latestStable": "7.2.1",
+      "declaredRustVersion": null,
+      "source": "https://crates.io/api/v1/crates/async-graphql-axum/7.2.1"
+    },
+    "async-nats": {
+      "version": "0.53.0",
+      "latestStable": "0.53.0",
+      "declaredRustVersion": "1.89.0",
+      "source": "https://crates.io/api/v1/crates/async-nats/0.53.0"
+    },
+    "axum": {
+      "version": "0.8.9",
+      "latestStable": "0.8.9",
+      "declaredRustVersion": "1.80",
+      "source": "https://crates.io/api/v1/crates/axum/0.8.9"
+    },
+    "clap": {
+      "version": "4.6.10",
+      "latestStable": "4.6.10",
+      "declaredRustVersion": "1.85",
+      "source": "https://crates.io/api/v1/crates/clap/4.6.10"
+    },
+    "config": {
+      "version": "0.15.27",
+      "latestStable": "0.15.27",
+      "declaredRustVersion": "1.88.0",
+      "source": "https://crates.io/api/v1/crates/config/0.15.27"
+    },
+    "futures-util": {
+      "version": "0.3.34",
+      "latestStable": "0.3.34",
+      "declaredRustVersion": "1.71",
+      "source": "https://crates.io/api/v1/crates/futures-util/0.3.34"
+    },
+    "getrandom": {
+      "version": "0.4.4",
+      "latestStable": "0.4.4",
+      "declaredRustVersion": "1.85",
+      "source": "https://crates.io/api/v1/crates/getrandom/0.4.4"
+    },
+    "hmac": {
+      "version": "0.13.0",
+      "latestStable": "0.13.0",
+      "declaredRustVersion": "1.85",
+      "source": "https://crates.io/api/v1/crates/hmac/0.13.0"
+    },
+    "insta": {
+      "version": "1.49.0",
+      "latestStable": "1.49.0",
+      "declaredRustVersion": "1.66.0",
+      "source": "https://crates.io/api/v1/crates/insta/1.49.0"
+    },
+    "jiff": {
+      "version": "1.1.1",
+      "latestStable": "1.1.1",
+      "declaredRustVersion": "1.85",
+      "source": "https://crates.io/api/v1/crates/jiff/1.1.1"
+    },
+    "jsonwebtoken": {
+      "version": "12.0.0",
+      "latestStable": "12.0.0",
+      "declaredRustVersion": "1.88.0",
+      "source": "https://crates.io/api/v1/crates/jsonwebtoken/12.0.0"
+    },
+    "krafka": {
+      "version": "0.41.0",
+      "latestStable": "0.41.0",
+      "declaredRustVersion": "1.95",
+      "source": "https://crates.io/api/v1/crates/krafka/0.41.0"
+    },
+    "lapin": {
+      "version": "4.13.0",
+      "latestStable": "4.13.0",
+      "declaredRustVersion": "1.89.0",
+      "source": "https://crates.io/api/v1/crates/lapin/4.13.0"
+    },
+    "lettre": {
+      "version": "0.11.26",
+      "latestStable": "0.11.26",
+      "declaredRustVersion": "1.85",
+      "source": "https://crates.io/api/v1/crates/lettre/0.11.26"
+    },
+    "mac-usernotifications": {
+      "version": "0.3.1",
+      "latestStable": "0.3.1",
+      "declaredRustVersion": "1.90",
+      "source": "https://crates.io/api/v1/crates/mac-usernotifications/0.3.1"
+    },
+    "metrics": {
+      "version": "0.25.1",
+      "latestStable": "0.25.1",
+      "declaredRustVersion": "1.85",
+      "source": "https://crates.io/api/v1/crates/metrics/0.25.1"
+    },
+    "metrics-exporter-prometheus": {
+      "version": "0.19.0",
+      "latestStable": "0.19.0",
+      "declaredRustVersion": "1.85",
+      "source": "https://crates.io/api/v1/crates/metrics-exporter-prometheus/0.19.0"
+    },
+    "moka": {
+      "version": "0.12.16",
+      "latestStable": "0.12.16",
+      "declaredRustVersion": "1.71.1",
+      "source": "https://crates.io/api/v1/crates/moka/0.12.16"
+    },
+    "mongodb": {
+      "version": "3.11.0",
+      "latestStable": "3.11.0",
+      "declaredRustVersion": "1.94.1",
+      "source": "https://crates.io/api/v1/crates/mongodb/3.11.0"
+    },
+    "notify": {
+      "version": "9.0.1",
+      "latestStable": "9.0.1",
+      "declaredRustVersion": "1.91",
+      "source": "https://crates.io/api/v1/crates/notify/9.0.1"
+    },
+    "opendal": {
+      "version": "0.60.0",
+      "latestStable": "0.60.0",
+      "declaredRustVersion": "1.95",
+      "source": "https://crates.io/api/v1/crates/opendal/0.60.0"
+    },
+    "opentelemetry": {
+      "version": "0.33.1",
+      "latestStable": "0.33.1",
+      "declaredRustVersion": "1.75.0",
+      "source": "https://crates.io/api/v1/crates/opentelemetry/0.33.1"
+    },
+    "opentelemetry-otlp": {
+      "version": "0.33.1",
+      "latestStable": "0.33.1",
+      "declaredRustVersion": "1.75.0",
+      "source": "https://crates.io/api/v1/crates/opentelemetry-otlp/0.33.1"
+    },
+    "opentelemetry_sdk": {
+      "version": "0.33.1",
+      "latestStable": "0.33.1",
+      "declaredRustVersion": "1.75.0",
+      "source": "https://crates.io/api/v1/crates/opentelemetry_sdk/0.33.1"
+    },
+    "redis": {
+      "version": "1.8.5",
+      "latestStable": "1.8.5",
+      "declaredRustVersion": "1.88",
+      "source": "https://crates.io/api/v1/crates/redis/1.8.5"
+    },
+    "reqwest": {
+      "version": "0.13.5",
+      "latestStable": "0.13.5",
+      "declaredRustVersion": "1.85.0",
+      "source": "https://crates.io/api/v1/crates/reqwest/0.13.5"
+    },
+    "rmcp": {
+      "version": "3.17.0",
+      "latestStable": "3.17.0",
+      "declaredRustVersion": "1.88",
+      "source": "https://crates.io/api/v1/crates/rmcp/3.17.0"
+    },
+    "rocketmq-client-rust": {
+      "version": "1.1.0",
+      "latestStable": "1.1.0",
+      "declaredRustVersion": "1.95.0",
+      "source": "https://crates.io/api/v1/crates/rocketmq-client-rust/1.1.0"
+    },
+    "rocketmq-error": {
+      "version": "1.1.0",
+      "latestStable": "1.1.0",
+      "declaredRustVersion": "1.95.0",
+      "source": "https://crates.io/api/v1/crates/rocketmq-error/1.1.0"
+    },
+    "rocketmq-model": {
+      "version": "1.1.0",
+      "latestStable": "1.1.0",
+      "declaredRustVersion": "1.95.0",
+      "source": "https://crates.io/api/v1/crates/rocketmq-model/1.1.0"
+    },
+    "rocketmq-observability": {
+      "version": "1.1.0",
+      "latestStable": "1.1.0",
+      "declaredRustVersion": "1.95.0",
+      "source": "https://crates.io/api/v1/crates/rocketmq-observability/1.1.0"
+    },
+    "rocketmq-protocol": {
+      "version": "1.1.0",
+      "latestStable": "1.1.0",
+      "declaredRustVersion": "1.95.0",
+      "source": "https://crates.io/api/v1/crates/rocketmq-protocol/1.1.0"
+    },
+    "rocketmq-runtime": {
+      "version": "1.1.0",
+      "latestStable": "1.1.0",
+      "declaredRustVersion": "1.95.0",
+      "source": "https://crates.io/api/v1/crates/rocketmq-runtime/1.1.0"
+    },
+    "rocketmq-transport": {
+      "version": "1.1.0",
+      "latestStable": "1.1.0",
+      "declaredRustVersion": "1.95.0",
+      "source": "https://crates.io/api/v1/crates/rocketmq-transport/1.1.0"
+    },
+    "rust-embed": {
+      "version": "8.14.0",
+      "latestStable": "8.14.0",
+      "declaredRustVersion": "1.80.0",
+      "source": "https://crates.io/api/v1/crates/rust-embed/8.14.0"
+    },
+    "rust-i18n": {
+      "version": "4.2.4",
+      "latestStable": "4.2.4",
+      "declaredRustVersion": null,
+      "source": "https://crates.io/api/v1/crates/rust-i18n/4.2.4"
+    },
+    "rustls": {
+      "version": "0.23.49",
+      "latestStable": "0.23.49",
+      "declaredRustVersion": "1.71",
+      "source": "https://crates.io/api/v1/crates/rustls/0.23.49"
+    },
+    "scalar_api_reference": {
+      "version": "0.2.41",
+      "latestStable": "0.2.41",
+      "declaredRustVersion": null,
+      "source": "https://crates.io/api/v1/crates/scalar_api_reference/0.2.41"
+    },
+    "sea-orm": {
+      "version": "2.0.4",
+      "latestStable": "2.0.4",
+      "declaredRustVersion": "1.94.0",
+      "source": "https://crates.io/api/v1/crates/sea-orm/2.0.4"
+    },
+    "sea-orm-migration": {
+      "version": "2.0.4",
+      "latestStable": "2.0.4",
+      "declaredRustVersion": "1.85.0",
+      "source": "https://crates.io/api/v1/crates/sea-orm-migration/2.0.4"
+    },
+    "serde": {
+      "version": "1.0.230",
+      "latestStable": "1.0.230",
+      "declaredRustVersion": "1.71",
+      "source": "https://crates.io/api/v1/crates/serde/1.0.230"
+    },
+    "serde_json": {
+      "version": "1.0.157",
+      "latestStable": "1.0.157",
+      "declaredRustVersion": "1.71",
+      "source": "https://crates.io/api/v1/crates/serde_json/1.0.157"
+    },
+    "sha2": {
+      "version": "0.11.3",
+      "latestStable": "0.11.3",
+      "declaredRustVersion": "1.88",
+      "source": "https://crates.io/api/v1/crates/sha2/0.11.3"
+    },
+    "sqlx": {
+      "version": "0.9.1",
+      "latestStable": "0.9.1",
+      "declaredRustVersion": "1.94.0",
+      "source": "https://crates.io/api/v1/crates/sqlx/0.9.1"
+    },
+    "testcontainers": {
+      "version": "0.29.2",
+      "latestStable": "0.29.2",
+      "declaredRustVersion": "1.89",
+      "source": "https://crates.io/api/v1/crates/testcontainers/0.29.2"
+    },
+    "thiserror": {
+      "version": "2.0.24",
+      "latestStable": "2.0.24",
+      "declaredRustVersion": "1.77",
+      "source": "https://crates.io/api/v1/crates/thiserror/2.0.24"
+    },
+    "tokio": {
+      "version": "1.55.0",
+      "latestStable": "1.55.0",
+      "declaredRustVersion": "1.85",
+      "source": "https://crates.io/api/v1/crates/tokio/1.55.0"
+    },
+    "tokio-stream": {
+      "version": "0.1.19",
+      "latestStable": "0.1.19",
+      "declaredRustVersion": "1.71",
+      "source": "https://crates.io/api/v1/crates/tokio-stream/0.1.19"
+    },
+    "tonic": {
+      "version": "0.14.11",
+      "latestStable": "0.14.11",
+      "declaredRustVersion": "1.88",
+      "source": "https://crates.io/api/v1/crates/tonic/0.14.11"
+    },
+    "tonic-health": {
+      "version": "0.14.11",
+      "latestStable": "0.14.11",
+      "declaredRustVersion": "1.88",
+      "source": "https://crates.io/api/v1/crates/tonic-health/0.14.11"
+    },
+    "tower": {
+      "version": "0.5.3",
+      "latestStable": "0.5.3",
+      "declaredRustVersion": "1.64.0",
+      "source": "https://crates.io/api/v1/crates/tower/0.5.3"
+    },
+    "tower-http": {
+      "version": "0.7.1",
+      "latestStable": "0.7.1",
+      "declaredRustVersion": "1.65",
+      "source": "https://crates.io/api/v1/crates/tower-http/0.7.1"
+    },
+    "tracing": {
+      "version": "0.1.45",
+      "latestStable": "0.1.45",
+      "declaredRustVersion": "1.71.0",
+      "source": "https://crates.io/api/v1/crates/tracing/0.1.45"
+    },
+    "tracing-appender": {
+      "version": "0.2.6",
+      "latestStable": "0.2.6",
+      "declaredRustVersion": "1.63.0",
+      "source": "https://crates.io/api/v1/crates/tracing-appender/0.2.6"
+    },
+    "tracing-opentelemetry": {
+      "version": "0.34.0",
+      "latestStable": "0.34.0",
+      "declaredRustVersion": "1.75.0",
+      "source": "https://crates.io/api/v1/crates/tracing-opentelemetry/0.34.0"
+    },
+    "tracing-subscriber": {
+      "version": "0.3.24",
+      "latestStable": "0.3.24",
+      "declaredRustVersion": "1.71.0",
+      "source": "https://crates.io/api/v1/crates/tracing-subscriber/0.3.24"
+    },
+    "utoipa": {
+      "version": "6.0.0",
+      "latestStable": "6.0.0",
+      "declaredRustVersion": "1.88",
+      "source": "https://crates.io/api/v1/crates/utoipa/6.0.0"
+    },
+    "utoipa-axum": {
+      "version": "0.3.0",
+      "latestStable": "0.3.0",
+      "declaredRustVersion": "1.88",
+      "source": "https://crates.io/api/v1/crates/utoipa-axum/0.3.0"
+    },
+    "utoipa-scalar": {
+      "version": "0.4.0",
+      "latestStable": "0.4.0",
+      "declaredRustVersion": "1.88",
+      "source": "https://crates.io/api/v1/crates/utoipa-scalar/0.4.0"
+    },
+    "uuid": {
+      "version": "1.30.0",
+      "latestStable": "1.30.0",
+      "declaredRustVersion": "1.89.0",
+      "source": "https://crates.io/api/v1/crates/uuid/1.30.0"
+    },
+    "validator": {
+      "version": "0.21.0",
+      "latestStable": "0.21.0",
+      "declaredRustVersion": "1.88",
+      "source": "https://crates.io/api/v1/crates/validator/0.21.0"
+    },
+    "wiremock": {
+      "version": "0.6.5",
+      "latestStable": "0.6.5",
+      "declaredRustVersion": null,
+      "source": "https://crates.io/api/v1/crates/wiremock/0.6.5"
+    }
+  }
+}
