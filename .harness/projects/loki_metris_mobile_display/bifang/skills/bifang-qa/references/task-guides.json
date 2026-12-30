@@ -1,0 +1,51 @@
+[
+  {
+    "file": "references/journeys.md",
+    "triggers": ["冒烟测试", "专项回归", "全量验收", "UI 走查", "故障恢复", "发布前验收", "测试计划"]
+  },
+  {
+    "file": "references/input.md",
+    "triggers": ["测试证据", "验收报告", "测试报告", "回执复核", "离线复核", "证据回放"]
+  },
+  {
+    "file": "references/app-update-check.md",
+    "topics": ["升级"],
+    "triggers": ["应用更新", "应用升级", "升级逻辑", "首发整包", "整包更新", "强制更新", "整包升级", "强制升级", "强更", "安装包签名", "OTA", "客户端更新", "首次上传", "上传目录", "app-update"]
+  },
+  {
+    "file": "references/database-migration-check.md",
+    "triggers": ["数据库迁移", "生产切换", "迁移台账", "database migration"]
+  },
+  {
+    "file": "references/async-consistency.md",
+    "triggers": ["异步验收", "请求竞态测试", "乱序验收", "T01 验收"]
+  },
+  {
+    "file": "references/performance-and-resources.md",
+    "triggers": ["性能验收", "性能对照", "资源效率验收", "T02 验收"]
+  },
+  {
+    "file": "references/file-recovery.md",
+    "triggers": ["文件恢复验收", "写入故障注入", "原子写入验收", "T03 验收"]
+  },
+  {
+    "file": "references/database-type-consistency.md",
+    "triggers": ["参数类型验收", "数据库类型验收", "绑定类型验收", "T04 验收"]
+  },
+  {
+    "file": "references/text-rendering.md",
+    "triggers": ["字形验收", "混排验收", "文字渲染验收", "T05 验收"]
+  },
+  {
+    "file": "references/framework-patches.md",
+    "triggers": ["框架补丁验收", "补丁回归", "补丁验收", "T06 验收"]
+  },
+  {
+    "file": "references/visual-quality.md",
+    "triggers": ["视觉验收", "设计验收", "对比度验收", "排版验收", "图标验收", "布局验收", "构图验收", "D01 验收", "D02 验收", "D03 验收", "D04 验收", "D05 验收"]
+  },
+  {
+    "file": "references/interaction-continuity.md",
+    "triggers": ["交互验收", "焦点验收", "动效验收", "D06 验收"]
+  }
+]

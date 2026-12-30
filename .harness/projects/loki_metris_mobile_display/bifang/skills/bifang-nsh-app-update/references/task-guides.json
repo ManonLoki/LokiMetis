@@ -1,0 +1,11 @@
+[
+  {
+    "file": "SKILL.md",
+    "topics": ["升级"],
+    "triggers": ["应用更新", "应用升级", "升级逻辑", "在线更新", "整包更新", "全量更新", "热更新", "强制更新", "首发整包", "宿主能力", "nshpkg", "整包升级", "安装包更新", "强制升级", "强更", "OTA", "nsh/updater", "nsh/extensions", "Extensions.install", "Extensions.uninstall", "previous-package", "扩展包", "HostProfile", "application update"]
+  },
+  {
+    "file": "references/ota-packaging-and-keys.md",
+    "triggers": ["OTA", "OTA打包", "应用更新", "nshpkg", "nsh publish", "previous-package", "密钥管理", "Key 管理", "Key管理", "签发密钥", "密钥轮换", "发行证书", "吊销"]
+  }
+]

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "dev": {},
+  "test": {
+    "unit": [
+      {
+        "capability": "rust.core",
+        "cwd": ".",
+        "command": "cargo",
+        "args": [
+          "test",
+          "--manifest-path",
+          "../framework/loki_metris_pairing/Cargo.toml",
+          "--lib"
+        ],
+        "reporter": "cargo"
+      },
+      {
+        "capability": "nsh.adapter",
+        "cwd": ".",
+        "command": "node",
+        "args": [
+          "tools/test.mjs",
+          "--output",
+          "output/harness-tests"
+        ],
+        "reporter": "cargo"
+      },
+      {
+        "capability": "nsh.package",
+        "cwd": ".",
+        "command": "node",
+        "args": [
+          "--test",
+          "--test-reporter=tap",
+          "src/tests/packaging/package_harness.test.mjs"
+        ],
+        "reporter": "tap"
+      }
+    ],
+    "e2e": []
+  },
+  "beta": {
+    "e2e": []
+  },
+  "release": {
+    "e2e": []
+  }
+}

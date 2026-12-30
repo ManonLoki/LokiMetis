@@ -1,18 +1,13 @@
 {
+  "name": "bifang-workspace",
   "private": true,
   "engines": {
-    "node": ">=24.21.0",
-    "pnpm": ">=12.4.1"
+    "node": "^24.22.3 || >=26.0.0"
   },
   "scripts": {
-    "validate": "node scripts/validate.mjs --root .",
-    "test": "cargo test --workspace --all-targets --all-features",
-    "release:inspect": "node .agents/skills/desktop-prepare-release/scripts/release_git.mjs inspect --project-root .",
-    "release:notes": "node .agents/skills/desktop-prepare-release/scripts/release_notes.mjs",
-    "release:context": "node .agents/skills/desktop-prepare-release/scripts/release_context.mjs",
-    "release:git": "node .agents/skills/desktop-manage-git-lifecycle/scripts/git_lifecycle.mjs release --project-root .",
-    "nsh:package": "node .agents/skills/desktop-build-gpui-release/scripts/build_gpui_release.mjs",
-    "dev": "node scripts/dev.mjs",
-    "nsh:preview": "node scripts/nsh_preview.mjs"
+    "projects": "node .harness/run-workspace.mjs list",
+    "dev": "node .harness/run-workspace.mjs dev",
+    "debug": "node .harness/run-workspace.mjs debug",
+    "test": "node .harness/run-workspace.mjs test"
   }
 }

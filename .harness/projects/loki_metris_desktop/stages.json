@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "dev": {},
+  "test": {
+    "unit": [
+      {
+        "capability": "rust.core",
+        "cwd": ".",
+        "command": "cargo",
+        "args": [
+          "test",
+          "--manifest-path",
+          "../framework/loki_metris_pairing/Cargo.toml",
+          "--lib"
+        ],
+        "reporter": "cargo"
+      },
+      {
+        "capability": "rust.core",
+        "cwd": ".",
+        "command": "cargo",
+        "args": [
+          "test",
+          "--workspace",
+          "--all-targets",
+          "--all-features"
+        ],
+        "reporter": "cargo"
+      },
+      {
+        "capability": "product.scripts",
+        "cwd": ".",
+        "command": "node",
+        "args": [
+          "--test",
+          "--test-reporter=tap",
+          "scripts/check_project_line_limits.test.mjs",
+          "scripts/nsh_local_network.test.mjs",
+          "scripts/nsh_preview.test.mjs",
+          "scripts/validate.test.mjs",
+          "loki_metris_service/resources/codex-skin-generator/scripts/audit_component_map.test.mjs",
+          "loki_metris_service/resources/codex-skin-generator/scripts/theme_tools.test.mjs",
+          "../tools/desktop/packaging/nsh_build.test.mjs",
+          "../tools/desktop/packaging/nsh_nsis.test.mjs"
+        ],
+        "reporter": "tap"
+      }
+    ],
+    "e2e": []
+  },
+  "beta": {
+    "e2e": []
+  },
+  "release": {
+    "e2e": []
+  }
+}

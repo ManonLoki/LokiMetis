@@ -1,0 +1,16 @@
+{
+  "private": true,
+  "engines": {
+    "node": ">=24.21.0",
+    "pnpm": ">=12.4.1"
+  },
+  "scripts": {
+    "validate": "node scripts/validate.mjs --root .",
+    "test": "cargo test --workspace --all-targets --all-features",
+    "release:notes": "node ../tools/desktop/packaging/release_notes.mjs",
+    "nsh:package": "node ../tools/desktop/packaging/build_nsh_release.mjs",
+    "dev": "node scripts/dev.mjs",
+    "nsh:preview": "node scripts/nsh_preview.mjs",
+    "test:harness": "node ../.harness/stage-runner.mjs ."
+  }
+}

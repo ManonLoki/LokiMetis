@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "title": "NSH 目标与桌面功能",
+  "requirePlatformsFor": ["nsh.desktop", "nsh.mobile", "nsh.web", "nsh.tui"],
+  "sharedFields": {
+    "backend": {},
+    "sidebarMode": {
+      "when": {
+        "capabilities": ["nsh.desktop"]
+      }
+    }
+  },
+  "targetPlatforms": {
+    "label": "目标平台",
+    "options": [
+      {
+        "value": "macos",
+        "label": "macOS",
+        "when": {
+          "capabilities": [
+            "nsh.desktop",
+            "nsh.tui"
+          ]
+        }
+      },
+      {
+        "value": "windows",
+        "label": "Windows",
+        "when": {
+          "capabilities": [
+            "nsh.desktop",
+            "nsh.tui"
+          ]
+        }
+      },
+      {
+        "value": "linux",
+        "label": "Linux",
+        "when": {
+          "capabilities": [
+            "nsh.desktop",
+            "nsh.tui"
+          ]
+        }
+      },
+      {
+        "value": "android",
+        "label": "Android",
+        "when": {
+          "capabilities": [
+            "nsh.mobile"
+          ]
+        }
+      },
+      {
+        "value": "ios",
+        "label": "iOS",
+        "when": {
+          "capabilities": [
+            "nsh.mobile"
+          ]
+        }
+      },
+      {
+        "value": "web",
+        "label": "浏览器",
+        "when": {
+          "capabilities": [
+            "nsh.web"
+          ]
+        }
+      }
+    ]
+  },
+  "fields": [
+    {
+      "id": "targets",
+      "label": "要启用哪些 NSH 目标？",
+      "type": "capabilities",
+      "required": true,
+      "options": [
+        {
+          "value": "nsh.desktop",
+          "label": "桌面"
+        },
+        {
+          "value": "nsh.mobile",
+          "label": "移动"
+        },
+        {
+          "value": "nsh.web",
+          "label": "Web"
+        },
+        {
+          "value": "nsh.tui",
+          "label": "TUI"
+        }
+      ]
+    },
+    {
+      "id": "desktopFeatures",
+      "label": "需要哪些桌面功能？",
+      "type": "capabilities",
+      "required": false,
+      "default": [],
+      "help": "可多选；其中 nsh.deep-link 需同时选择 nsh.single-instance。",
+      "when": {
+        "capabilities": [
+          "nsh.desktop"
+        ]
+      },
+      "options": [
+        {
+          "value": "nsh.tray",
+          "label": "系统托盘与关闭后隐藏"
+        },
+        {
+          "value": "nsh.single-instance",
+          "label": "单实例与恢复窗口"
+        },
+        {
+          "value": "nsh.deep-link",
+          "label": "使用 URL Scheme 恢复窗口",
+          "when": {
+            "capabilities": [
+              "nsh.single-instance"
+            ]
+          }
+        },
+        {
+          "value": "nsh.about",
+          "label": "关于页与离线更新日志"
+        },
+        {
+          "value": "nsh.sponsor",
+          "label": "本地赞助页"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "每个已选目标至少选择一个适用平台。关于页或赞助页默认直接使用 Harness 内置毕方品牌资料预设，无需单独询问。",
+    "NSH 桌面开机启动需在后续开发中按目标平台接入。"
+  ]
+}

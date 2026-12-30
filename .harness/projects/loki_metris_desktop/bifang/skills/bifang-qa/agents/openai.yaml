@@ -1,0 +1,4 @@
+interface:
+  display_name: "毕方 QA"
+  short_description: "按项目能力编排测试，独立核验运行证据，给出逐目标发布建议"
+  default_prompt: "使用 $bifang-qa 对当前项目进行发布前验收，逐项说明版本、证据、阻断项和建议。"

@@ -1,0 +1,18 @@
+[
+  {
+    "file": "references/agents-database-tls.md",
+    "triggers": ["数据库", "SQLite", "PostgreSQL", "MySQL", "SeaORM", "SeaQuery", "SQLx", "TLS", "Rustls"]
+  },
+  {
+    "file": "references/bounded-processing.md",
+    "triggers": ["T02", "大数据量", "性能优化", "数据处理与资源效率", "大量数据", "内存上涨", "内存占用", "资源效率", "重复聚合", "取消计算", "长列表性能", "异步任务取消", "取消任务", "分块计算", "内存峰值", "任务取消"]
+  },
+  {
+    "file": "references/text-rendering.md",
+    "triggers": ["T05", "字形处理", "字素簇", "Emoji 被截断", "图片文字缺字", "文字渲染", "字形测量", "混排渲染", "字形回退"]
+  },
+  {
+    "file": "references/async-cancellation.md",
+    "triggers": ["T01", "异步取消", "异步任务取消", "取消任务", "请求乱序", "过期响应", "切换页面后旧数据又回来了", "请求竞态"]
+  }
+]

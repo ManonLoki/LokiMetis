@@ -1,4 +1,0 @@
-    pub corner_radii: Corners<ScaledPixels>,
-}
-
-impl From<PolychromeSprite>
